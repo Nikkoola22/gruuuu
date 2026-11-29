@@ -120,6 +120,23 @@ const TowerDefenseRH: React.FC<TowerDefenseProps> = ({ onClose }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
 
+  const releaseIframeWebGL = useCallback(() => {
+    try {
+      const win = iframeRef.current?.contentWindow as
+        | (Window & { __releaseWebGL?: () => void })
+        | null;
+      win?.__releaseWebGL?.();
+    } catch {
+      // Contexte déjà déchargé
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      releaseIframeWebGL();
+    };
+  }, [releaseIframeWebGL]);
+
   const focusGame = useCallback(() => {
     window.setTimeout(() => {
       iframeRef.current?.focus();
@@ -158,14 +175,21 @@ const TowerDefenseRH: React.FC<TowerDefenseProps> = ({ onClose }) => {
   };
 
   const handleRestart = () => {
+    releaseIframeWebGL();
     setRunSeed((prev) => prev + 1);
     focusGame();
   };
 
   const handleBiomeChange = (biomeId: string) => {
+    releaseIframeWebGL();
     setSelectedBiome(biomeId);
     setRunSeed((prev) => prev + 1);
     focusGame();
+  };
+
+  const handleClose = () => {
+    releaseIframeWebGL();
+    onClose();
   };
 
   const hashParams = selectedBiome === "random" ? "" : `#biome=${selectedBiome}`;
@@ -184,7 +208,7 @@ const TowerDefenseRH: React.FC<TowerDefenseProps> = ({ onClose }) => {
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-md hover:scale-105 active:scale-95 border border-red-400/30 transition-all shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />

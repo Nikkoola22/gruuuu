@@ -271,6 +271,7 @@ export default function LandingPage({ onEnter, onQuizz, theme = 'dark' }: Props)
       clearTimeout(t1)
       clearTimeout(t2)
       renderer.dispose()
+      renderer.forceContextLoss()
     }
   }, [theme, webglResetKey])
 
@@ -423,7 +424,7 @@ export default function LandingPage({ onEnter, onQuizz, theme = 'dark' }: Props)
       `}</style>
 
       {/* Canvas Three.js */}
-      <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
+      <canvas key={`${theme}-${webglResetKey}`} ref={canvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
 
       {/* Edge line */}
       <div style={{

@@ -1909,8 +1909,7 @@ ${indicesFactuels}
                       </div>
                       <h4 className="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">Fiche de Paie</h4>
                       <p className="text-slate-600 dark:text-slate-300 font-medium text-sm mt-2 leading-relaxed max-w-xl">
-                        Uploadez votre bulletin de paie (PDF, Scan, Word) ou testez nos profils types.
-                        Explication ligne par ligne de vos primes, retenues CNRACL/RAFP et cotisations avec le modèle officiel <strong>OpenFisca-France</strong>.
+                        Téléchargez votre fiche de paie. <strong>Sécurité et anonymat :</strong> aucune donnée ne va sur internet, tout est sur votre ordinateur. Votre fiche de paie n&apos;est ni partagée ni conservée.
                       </p>
                       <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm mt-4 group-hover:translate-x-1 transition-transform">
                         <span>Auditer et expliquer ma fiche de paie →</span>

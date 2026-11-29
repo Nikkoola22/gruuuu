@@ -19,7 +19,10 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 #hud{pointer-events:none}
 #load{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#f97316;font:600 20px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;pointer-events:none}
+#load.err{pointer-events:auto}
 #load small{color:#a79e8a;font-weight:400;font-size:13px;letter-spacing:.02em}
+#load button{margin-top:16px;padding:9px 20px;border-radius:999px;border:1px solid #f97316;background:rgba(249,115,22,.18);color:#ffe2a0;font:600 13px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;cursor:pointer}
+#load button:hover{background:rgba(249,115,22,.32)}
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 </style>
 </head>
@@ -486,6 +489,7 @@ const COL = {
 
 const R = {
   renderer: null, scene: null, cam: null, canvas: null,
+  _needFreshCanvas: false, _releasing: false, _booted: false, _powerPref: 'default',
   dw: 2, dh: 2, iw: 2, ih: 2, maxIH: 620, maxPix: 690000, quality: 1, cssW: 2, cssH: 2, safe: [0, 0, 0, 0], lite: 0, opt: !HASH.noopt,
   viewH: 27, fitW: 45, fitTall: 33, shiftY: 0, px: 0.04,
   sub: new THREE.Vector2(), ditherOfs: new THREE.Vector2(),
@@ -507,8 +511,44 @@ function fsMat(frag, uniforms) {
 }
 
 function initRenderer() {
-  const canvas = R.canvas = document.getElementById('gl');
-  const r = R.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, stencil: false, powerPreference: 'high-performance' });
+  let canvas = document.getElementById('gl');
+  if (R._needFreshCanvas || !canvas) {
+    const fresh = document.createElement('canvas');
+    fresh.id = 'gl';
+    if (canvas && canvas.parentNode) canvas.replaceWith(fresh);
+    else document.body.insertBefore(fresh, document.body.firstChild);
+    canvas = fresh;
+    R._needFreshCanvas = false;
+  }
+  R.canvas = canvas;
+  canvas.addEventListener('webglcontextlost', e => { if (!R._releasing) e.preventDefault(); });
+  canvas.addEventListener('webglcontextrestored', () => { if (!R._releasing && R._booted) location.reload(); });
+  const pref = R._powerPref || 'default';
+  const gl = canvas.getContext('webgl2', {
+    alpha: true,
+    depth: true,
+    stencil: false,
+    antialias: false,
+    premultipliedAlpha: true,
+    preserveDrawingBuffer: false,
+    powerPreference: pref,
+    failIfMajorPerformanceCaveat: false,
+  });
+  if (!gl || gl.isContextLost() || !gl.getShaderPrecisionFormat(gl.VERTEX_SHADER, gl.HIGH_FLOAT)) {
+    R._needFreshCanvas = true;
+    const err = new Error('Contexte WebGL2 perdu ou indisponible à l\'initialisation');
+    err.lost = true;
+    throw err;
+  }
+  const r = R.renderer = new THREE.WebGLRenderer({
+    canvas,
+    context: gl,
+    antialias: false,
+    alpha: false,
+    stencil: false,
+    powerPreference: pref,
+    failIfMajorPerformanceCaveat: false,
+  });
   r.setPixelRatio(1);
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
   r.toneMapping = THREE.NoToneMapping;
@@ -517,6 +557,7 @@ function initRenderer() {
   R.scene = new THREE.Scene();
   R.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 220);
   R.scene.add(R.cam);
+  R.lightPos.length = 0; R.lightCol.length = 0;
   for (let i = 0; i < R.NL; i++) { R.lightPos.push(new THREE.Vector3()); R.lightCol.push(new THREE.Vector3()); }
 
   const g = new THREE.BufferGeometry();
@@ -5602,9 +5643,36 @@ function step(rdt) {
   if (AU.ready) { let lit = 0; for (const t of G.towers) if (t.alive && t.em.on > .5 && t.kind !== 'spire') lit++; AU.setAmbience(sat((.3 + lit * .06) * LT.beaconOn + .05), sat((G.phase === 'play' ? .5 : .85) * B.bio.wind), G.bossAlive && G.phase === 'play' ? 1 : 0); AU.update(rdt); }
 }
 
-let _last = 0, _acc = 0, _frames = 0, _slow = 0, _fast = 0, _hold = 0, _back = 12;
+let _last = 0, _acc = 0, _frames = 0, _slow = 0, _fast = 0, _hold = 0, _back = 12, _raf = 0;
+function releaseWebGL() {
+  if (R._releasing) return;
+  R._releasing = true;
+  if (_raf) { cancelAnimationFrame(_raf); _raf = 0; }
+  try { if (typeof AU !== 'undefined' && AU.setPaused) AU.setPaused(true); } catch (e) {}
+  try {
+    for (const k in R.rt) {
+      if (R.rt[k]) {
+        R.rt[k].dispose();
+        if (R.rt[k].depthTexture) R.rt[k].depthTexture.dispose();
+      }
+    }
+    R.rt = {};
+  } catch (e) {}
+  try {
+    if (R.renderer) {
+      R.renderer.dispose();
+      R.renderer.forceContextLoss();
+    }
+  } catch (e) {}
+}
+window.__releaseWebGL = releaseWebGL;
+window.addEventListener('pagehide', releaseWebGL);
+window.addEventListener('beforeunload', releaseWebGL);
+
 function frame(now) {
-  requestAnimationFrame(frame);
+  if (R._releasing) return;
+  _raf = requestAnimationFrame(frame);
+  if (R.renderer && R.renderer.getContext && R.renderer.getContext().isContextLost()) return;
   if (now - _last < 10.5) return;
   const raw = (now - _last) / 1000, rdt = Math.min(.05, Math.max(.001, raw)); _last = now; R.frameDt = rdt;
   if (G.paused) { updateCamera(rdt); UI.update(rdt); } else for (let i = 0; i < G.speed; i++) step(rdt);
@@ -5645,8 +5713,6 @@ function boot() {
   window.addEventListener('resize', resizeRenderer);
   window.addEventListener('orientationchange', () => setTimeout(resizeRenderer, 120));
   if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeRenderer);
-  R.canvas.addEventListener('webglcontextlost', e => e.preventDefault());
-  R.canvas.addEventListener('webglcontextrestored', () => location.reload());
   document.addEventListener('visibilitychange', () => { AU.setPaused(document.hidden); UI.dropTouches(); if (!document.hidden) { _last = performance.now(); UI.keepAwake(); } });
   window.addEventListener('blur', () => UI.dropTouches());
   for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => setTimeout(resizeRenderer, 60));
@@ -5655,16 +5721,40 @@ function boot() {
   if (HASH.ff) { const n = Math.round(+HASH.ff * 30); for (let i = 0; i < n; i++) step(1 / 30); CAM.sx = CAM.fx; CAM.sz = CAM.fz; R.fade = 1; }
   if (HASH.phase) setPhase(HASH.phase);
   if (HASH.cam) { const c = HASH.cam.split(',').map(Number); window.__cw.lock = c; }
+  R._booted = true;
   const ld = document.getElementById('load'); if (ld) ld.remove();
   if (HASH.manual) return;
   _last = performance.now();
-  requestAnimationFrame(frame);
+  _raf = requestAnimationFrame(frame);
 }
-function start() {
-  try { boot(); }
-  catch (e) { const ld = document.getElementById('load'); if (ld) ld.innerHTML = 'Impossible de lancer Bastion CFDT.<br><small>Veuillez activer WebGL 2 dans votre navigateur.</small>'; throw e; }
+const _BOOT_DELAYS = [240, 520, 950, 1500];
+const _BOOT_PREFS = ['default', 'default', 'low-power', 'default', 'low-power'];
+function start(attempt = 0, sizeWait = 0) {
+  if (R._releasing) return;
+  if (!HASH.manual && !HASH.ff && (window.innerWidth < 2 || window.innerHeight < 2) && sizeWait < 20) {
+    requestAnimationFrame(() => start(attempt, sizeWait + 1));
+    return;
+  }
+  R._powerPref = _BOOT_PREFS[Math.min(attempt, _BOOT_PREFS.length - 1)];
+  try {
+    boot();
+  } catch (e) {
+    const ld = document.getElementById('load');
+    if (e && e.lost && attempt < _BOOT_DELAYS.length) {
+      if (ld) ld.innerHTML = 'Bastion CFDT · Gennevilliers<br><small>Réinitialisation graphique 3D en cours… (' + (attempt + 1) + '/' + _BOOT_DELAYS.length + ')</small>';
+      setTimeout(() => start(attempt + 1, 20), _BOOT_DELAYS[attempt]);
+      return;
+    }
+    console.warn('[Bastion CFDT] Échec d\'initialisation WebGL2 :', e);
+    if (ld) {
+      ld.classList.add('err');
+      ld.innerHTML = 'Impossible de lancer Bastion CFDT.<br><small>Contexte graphique WebGL 2 perdu ou saturé dans le navigateur.</small><button type="button" id="retryGl">Réessayer</button>';
+      const btn = document.getElementById('retryGl');
+      if (btn) btn.onclick = () => location.reload();
+    }
+  }
 }
-if (HASH.manual || HASH.ff) start(); else requestAnimationFrame(() => setTimeout(start, 0));
+if (HASH.manual || HASH.ff) start(); else requestAnimationFrame(() => setTimeout(() => start(0, 0), 0));
 
 })();</script>
 </body>

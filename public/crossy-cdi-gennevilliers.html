@@ -329,11 +329,52 @@ const C={
 };
 
 // ===================== renderer / scene =====================
-const canvas=$('c');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
-renderer.shadowMap.enabled=!!save.settings.shadows;
-renderer.shadowMap.type=THREE.PCFShadowMap;
+let canvas=$('c');
+let renderer=null, _releasing=false, _raf=0;
+const _BOOT_DELAYS=[240,520,950,1500];
+const _BOOT_PREFS=['default','default','low-power','default','low-power'];
+function initWebGL(attempt=0){
+  if(_releasing) return false;
+  if(attempt>0||!canvas){
+    const fresh=document.createElement('canvas');
+    fresh.id='c';
+    if(canvas&&canvas.parentNode) canvas.replaceWith(fresh);
+    else document.body.insertBefore(fresh,document.body.firstChild);
+    canvas=fresh;
+  }
+  canvas.addEventListener('webglcontextlost',e=>{ if(!_releasing) e.preventDefault(); });
+  canvas.addEventListener('webglcontextrestored',()=>{ if(!_releasing&&renderer) location.reload(); });
+  const pref=_BOOT_PREFS[Math.min(attempt,_BOOT_PREFS.length-1)];
+  const gl=canvas.getContext('webgl2',{
+    alpha:true,depth:true,stencil:false,antialias:true,
+    premultipliedAlpha:true,preserveDrawingBuffer:false,
+    powerPreference:pref,failIfMajorPerformanceCaveat:false
+  });
+  if(!gl||gl.isContextLost()||!gl.getShaderPrecisionFormat(gl.VERTEX_SHADER,gl.HIGH_FLOAT)){
+    if(attempt<_BOOT_DELAYS.length){
+      setTimeout(()=>initWebGL(attempt+1),_BOOT_DELAYS[attempt]);
+    } else {
+      console.warn('[Chasse au CDI] Contexte WebGL2 indisponible après plusieurs tentatives.');
+      if(typeof toast==='function') toast('Affichage 3D temporairement saturé — cliquez sur « Menu du jeu » pour relancer.');
+    }
+    return false;
+  }
+  renderer=new THREE.WebGLRenderer({canvas,context:gl,antialias:true,powerPreference:pref,failIfMajorPerformanceCaveat:false});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.shadowMap.enabled=!!save.settings.shadows;
+  renderer.shadowMap.type=THREE.PCFShadowMap;
+  if(typeof resize==='function') resize();
+  return true;
+}
+function releaseWebGL(){
+  if(_releasing) return;
+  _releasing=true;
+  if(_raf){ cancelAnimationFrame(_raf); _raf=0; }
+  try{ if(renderer){ renderer.dispose(); renderer.forceContextLoss(); renderer=null; } }catch(e){}
+}
+window.__releaseWebGL=releaseWebGL;
+window.addEventListener('pagehide',releaseWebGL);
+window.addEventListener('beforeunload',releaseWebGL);
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(SKY);
 scene.fog=new THREE.Fog(SKY,50,78);
@@ -817,7 +858,9 @@ function updateCamera(dt){
   sun.position.copy(camTarget).add(SUN_OFF); sun.target.position.copy(camTarget);
 }
 function resize(){
-  const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); const aspect=w/h; let hw,hh;
+  const w=Math.max(2,innerWidth),h=Math.max(2,innerHeight);
+  if(renderer) renderer.setSize(w,h,false);
+  const aspect=w/h; let hw,hh;
   if(aspect>=1){ hh=7.2; hw=hh*aspect; } else { hw=5.6; hh=hw/aspect; }
   camera.left=-hw; camera.right=hw; camera.top=hh; camera.bottom=-hh; camera.updateProjectionMatrix();
 }
@@ -884,14 +927,37 @@ function showDeath(){
 
 // ===================== garage =====================
 let previews=null;
+function fallbackPreview(name){
+  const cv=document.createElement('canvas'); cv.width=240; cv.height=180;
+  const cx=cv.getContext('2d');
+  if(cx){
+    cx.fillStyle='#ffe5bd'; cx.fillRect(0,0,240,180);
+    cx.fillStyle='#f97316'; cx.fillRect(54,74,132,44);
+    cx.fillStyle='#3b2413'; cx.fillRect(72,54,84,24);
+    cx.beginPath(); cx.arc(82,122,16,0,Math.PI*2); cx.arc(158,122,16,0,Math.PI*2); cx.fill();
+  }
+  return cv.toDataURL('image/png');
+}
 function makePreviews(){
   if(previews) return; previews={};
   const Wp=240,Hp=180;
-  const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); r.setPixelRatio(1); r.setSize(Wp,Hp);
-  const sc=new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xeaf6ff,0x8fc45a,1.5)); const dl=new THREE.DirectionalLight(0xfff5e0,2.7); dl.position.set(-4,8,3); sc.add(dl);
-  const cam=new THREE.OrthographicCamera(-0.95,0.95,0.95*Hp/Wp,-0.95*Hp/Wp,0.1,100); cam.position.set(0,0.4,0).addScaledVector(CAM_DIR,20); cam.lookAt(0,0.4,0);
-  for(const v of VEHICLES){ const m=new THREE.Mesh(vehicleGeo(v.id),MAT); m.rotation.y=0.4; sc.add(m); r.render(sc,cam); previews[v.id]=r.domElement.toDataURL('image/png'); sc.remove(m); }
-  r.dispose(); r.forceContextLoss();
+  let r=null;
+  try{
+    const off=document.createElement('canvas');
+    off.addEventListener('webglcontextlost',e=>e.preventDefault());
+    const gl=off.getContext('webgl2',{alpha:true,depth:true,stencil:false,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true,powerPreference:'default',failIfMajorPerformanceCaveat:false});
+    if(!gl||gl.isContextLost()||!gl.getShaderPrecisionFormat(gl.VERTEX_SHADER,gl.HIGH_FLOAT)) throw new Error('preview gl unavailable');
+    r=new THREE.WebGLRenderer({canvas:off,context:gl,antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'default',failIfMajorPerformanceCaveat:false});
+    r.setPixelRatio(1); r.setSize(Wp,Hp);
+    const sc=new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xeaf6ff,0x8fc45a,1.5)); const dl=new THREE.DirectionalLight(0xfff5e0,2.7); dl.position.set(-4,8,3); sc.add(dl);
+    const cam=new THREE.OrthographicCamera(-0.95,0.95,0.95*Hp/Wp,-0.95*Hp/Wp,0.1,100); cam.position.set(0,0.4,0).addScaledVector(CAM_DIR,20); cam.lookAt(0,0.4,0);
+    for(const v of VEHICLES){ const m=new THREE.Mesh(vehicleGeo(v.id),MAT); m.rotation.y=0.4; sc.add(m); r.render(sc,cam); previews[v.id]=r.domElement.toDataURL('image/png'); sc.remove(m); }
+  }catch(e){
+    const fb=fallbackPreview();
+    for(const v of VEHICLES){ if(!previews[v.id]) previews[v.id]=fb; }
+  }finally{
+    try{ if(r){ r.dispose(); r.forceContextLoss(); } }catch(e){}
+  }
 }
 function unlock(id){ if(!save.unlocked.includes(id)) save.unlocked.push(id); save.selected=id; persist(); setVehicle(id); Sfx.unlock(); buzz([20,30,20]); }
 function renderGarage(){
@@ -932,7 +998,7 @@ document.querySelectorAll('.toggle').forEach(t=>t.addEventListener('click',()=>{
   const k=t.dataset.set; save.settings[k]=!save.settings[k]; persist(); t.classList.toggle('on',save.settings[k]);
   Sfx.init(); Sfx.resume(); Sfx.click(); if(k==='shadows') applyShadows(); if(k==='haptics') buzz(30);
 }));
-function applyShadows(){ renderer.shadowMap.enabled=!!save.settings.shadows; scene.traverse(o=>{ if(o.material) o.material.needsUpdate=true; }); MAT.needsUpdate=true; }
+function applyShadows(){ if(renderer) renderer.shadowMap.enabled=!!save.settings.shadows; scene.traverse(o=>{ if(o.material) o.material.needsUpdate=true; }); MAT.needsUpdate=true; }
 $('btnReset').onclick=()=>{
   if(!resetArmed){ resetArmed=true; $('btnReset').textContent='Confirmer ?'; $('resetText').textContent='Cliquez une seconde fois pour tout remettre à zéro.'; return; }
   try{ localStorage.removeItem(SAVE_KEY); }catch(e){} save=loadSave(); persist(); setVehicle(save.selected); applyShadows(); renderSettings(); toast('Carrière réinitialisée. Retour en CDD aux Chanteraines !'); Sfx.bump();
@@ -950,29 +1016,32 @@ window.addEventListener('keydown',e=>{
   if(k==='Escape'&&(state==='garage'||state==='scores'||state==='settings'||state==='dead')){ if(state==='dead') resetRun(); setState('title'); }
 });
 let pStart=null;
-canvas.addEventListener('pointerdown',e=>{ pStart={x:e.clientX,y:e.clientY}; Sfx.init(); Sfx.resume(); });
-canvas.addEventListener('pointerup',e=>{
+window.addEventListener('pointerdown',e=>{ if(e.target&&e.target.id==='c'){ pStart={x:e.clientX,y:e.clientY}; Sfx.init(); Sfx.resume(); } });
+window.addEventListener('pointerup',e=>{
   if(!pStart) return; const dx=e.clientX-pStart.x, dy=e.clientY-pStart.y; pStart=null;
   if(state!=='playing') return;
   const ax=Math.abs(dx), ay=Math.abs(dy);
   if(Math.max(ax,ay)<18) tryHop(0,1); else if(ax>ay) tryHop(dx>0?1:-1,0); else tryHop(0,dy<0?1:-1);
 });
-canvas.addEventListener('pointercancel',()=>{ pStart=null; });
+window.addEventListener('pointercancel',()=>{ pStart=null; });
 $('btnDrive').onclick=startRun; $('btnAgain').onclick=startRun;
 
 // ===================== main loop =====================
 let last=performance.now(), mooT=4;
 function ambient(){ const r=world.rows.get(player.row+randi(1,6)); if(!r||r.type!=='road') return; if(r.kind==='cow') Sfx.moo(); else if(r.kind==='chicken') Sfx.cluck(); }
 function frame(now){
-  requestAnimationFrame(frame);
+  if(_releasing) return;
+  _raf=requestAnimationFrame(frame);
   const dt=Math.min(0.05,(now-last)/1000); last=now; world.time+=dt;
   updateRows(dt); updatePlayer(dt); updateUfo(dt); updateParticles(dt); updateClouds(dt); updateCamera(dt);
   mooT-=dt; if(mooT<=0){ mooT=rand(4,9); ambient(); }
-  renderer.render(scene,camera);
+  if(renderer&&renderer.getContext&&!renderer.getContext().isContextLost()) renderer.render(scene,camera);
 }
-window.addEventListener('resize',resize); resize();
+window.addEventListener('resize',resize);
+initWebGL(0);
+resize();
 setVehicle(save.selected); resetRun(); setState('title');
-requestAnimationFrame(frame);
+_raf=requestAnimationFrame(frame);
 window.__crossyCdi = { save, VEHICLES, player, world };
 })();
 </script>

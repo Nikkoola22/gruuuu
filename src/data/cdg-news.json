@@ -64,6 +64,13 @@
     "officialUrl": "http://www.cdg03.fr",
     "news": [
       {
+        "title": "📊 Publication du Rapport Social Unique 2025",
+        "link": "https://www.cdg03.fr/%f0%9f%93%8a-publication-du-rapport-social-unique-2025/",
+        "pubDate": "Fri, 18 Dec 2026 12:09:28 GMT",
+        "description": "Lors du Comité Social Territorial du 3 décembre 2026, les services du CDG03 ont présenté le Rapport Social Unique 2025, … The post 📊 Publication du Rapport Social Unique 2025 appeared first on CdG03 . ]]>",
+        "source": "RSS"
+      },
+      {
         "title": "Résultats élections professionnelles",
         "link": "https://www.cdg03.fr/resultats-elections-professionnelles/",
         "pubDate": "Fri, 11 Dec 2026 14:51:05 GMT",
@@ -110,13 +117,6 @@
         "link": "https://www.cdg03.fr/handicap-invisible-et-si-le-theatre-ouvrait-enfin-le-dialogue/",
         "pubDate": "Wed, 04 Nov 2026 08:00:54 GMT",
         "description": "Quand on pense « handicap », on imagine souvent un fauteuil roulant. Pourtant, 80 % des handicaps sont invisibles : … The post Handicap invisible : et si le théâtre ouvrait enfin le dialogue ? appeared first on CdG03 . ]]>",
-        "source": "RSS"
-      },
-      {
-        "title": "Et si préparer sa retraite devenait un jeu ?",
-        "link": "https://www.cdg03.fr/et-si-preparer-sa-retraite-devenait-un-jeu/",
-        "pubDate": "Wed, 04 Nov 2026 07:34:16 GMT",
-        "description": "⚠️ En raison d’une indisponibilité temporaire de notre plateforme d’inscription en ligne, les inscriptions se font exceptionnellement par téléphone. Forum … The post Et si préparer sa retraite devenait un jeu ? appeared first on CdG03 . ]]>",
         "source": "RSS"
       }
     ]
@@ -182,6 +182,13 @@
     "officialUrl": "http://www.cdg05.fr",
     "news": [
       {
+        "title": "ASSISTANT ADMINISTRATIF",
+        "link": "https://www.cdg05.com/emploi/assistant-administratif",
+        "pubDate": "Tue, 15 Dec 2026 09:56:35 GMT",
+        "description": "<div class=\"field field--name-field-contenus field--type-entity-reference-revisions field--label-visually_hidden\"> <div class=\"field__label visually-hidden\">Contenus</div> <div class=\"field__items\"> <div class=\"field__item\"> <div class=\"paragraph paragraph--type--basic-content paragraph--view-mode--",
+        "source": "RSS"
+      },
+      {
         "title": "CST",
         "link": "https://www.cdg05.com/agenda/cst-17",
         "pubDate": "Thu, 05 Nov 2026 14:48:37 GMT",
@@ -206,13 +213,6 @@
         "title": "AUXILIAIRES DE PUERICULTURE",
         "link": "https://www.cdg05.com/emploi/auxiliaires-puericulture",
         "pubDate": "Tue, 13 Oct 2026 12:41:00 GMT",
-        "description": "<div class=\"field field--name-field-contenus field--type-entity-reference-revisions field--label-visually_hidden\"> <div class=\"field__label visually-hidden\">Contenus</div> <div class=\"field__items\"> <div class=\"field__item\"> <div class=\"paragraph paragraph--type--basic-content paragraph--view-mode--",
-        "source": "RSS"
-      },
-      {
-        "title": "MECANICIEN",
-        "link": "https://www.cdg05.com/emploi/mecanicien",
-        "pubDate": "Tue, 13 Oct 2026 12:25:01 GMT",
         "description": "<div class=\"field field--name-field-contenus field--type-entity-reference-revisions field--label-visually_hidden\"> <div class=\"field__label visually-hidden\">Contenus</div> <div class=\"field__items\"> <div class=\"field__item\"> <div class=\"paragraph paragraph--type--basic-content paragraph--view-mode--",
         "source": "RSS"
       },
@@ -305,6 +305,16 @@
         "source": "HTML"
       },
       {
+        "title": "[17/12/2026] Liste d'aptitude au titre de la promotion interne 2027 du Conseil Départemental de l'Ardèche",
+        "link": "https://cdg07.com/upload/medias/Actualites/Listes_CD07.pdf",
+        "source": "HTML"
+      },
+      {
+        "title": "[17/12/2026] Liste des candidats admis Examen Agent Social Principal 2ème classe",
+        "link": "https://cdg07.com/upload/medias/Actualites/AdmisR%20ASOP2AG.pdf",
+        "source": "HTML"
+      },
+      {
         "title": "Collège des représentants du personnel",
         "link": "https://cdg07.com/upload/medias/Actualites/elections_2026/CAP%20A%20-%20Publication%20resultats%20elections%20professionnelles%20du%2010_12_2026.pdf",
         "source": "HTML"
@@ -328,16 +338,6 @@
         "title": "Collège des représentants du personnel",
         "link": "https://cdg07.com/upload/medias/Actualites/elections_2026/CST%20-%20Publication%20resultats%20elections%20professionnelles%20du%2010_12_2026.pdf",
         "source": "HTML"
-      },
-      {
-        "title": "[03/12/2026] Liste des candidats admissibles Examen d'agent social principal de 2ème classe",
-        "link": "https://cdg07.com/upload/medias/Actualites/admissibleR%20ASOP2AG.pdf",
-        "source": "HTML"
-      },
-      {
-        "title": "[18.11.2026] Offre d'emploi de l'AMF07 - Chargé(e) d'appui aux actions et à la communication",
-        "link": "https://cdg07.com/upload/medias/Actualites/offre-emploi-4eme-poste.pdf",
-        "source": "HTML"
       }
     ]
   },
@@ -347,10 +347,31 @@
     "officialUrl": "http://www.cdg08.fr",
     "news": [
       {
-        "title": "CS - ACTUALITE - CARRIERE - 05/2026 : affiches élections professionnelle",
-        "link": "https://cdg08.fr/widgetkit/actualites-cs/carriere/471-cs-actualite-carriere-05-2026-affiches-elections-professionnelle",
-        "pubDate": "Wed, 09 Dec 2026 13:10:13 GMT",
+        "title": "CS - ACTUALITE - RETRAITE - 12-2026 : CUMUL EMPLOI-RETRAITE AU 01-01-2027",
+        "link": "https://cdg08.fr/widgetkit/actualites-cs/retraite/476-cs-actualite-retraite-12-2026-cumul-emploi-retraite-au-01-01-2027",
+        "pubDate": "Wed, 16 Dec 2026 11:02:59 GMT",
         "description": "]]>",
+        "source": "RSS"
+      },
+      {
+        "title": "RP - ACTUALITE 07 - 2026 - Cotisation 2027",
+        "link": "https://cdg08.fr/ressources-et-projet/actualites-rp/474-rp-actualite-07-2026-cotisation-2027",
+        "pubDate": "Wed, 16 Dec 2026 08:48:19 GMT",
+        "description": "]]>",
+        "source": "RSS"
+      },
+      {
+        "title": "CS - ACTUALITE - CARRIERE - 07/2026 - ARRETE N°2026/CS/250/MP PORTANT INSCRIPTION SUR LA LISTE D&#039;APTITUDE AU GRADE DE REDACTEUR AU TITRE DE LA PROMOTION INTERNE DEROGATOIRE SESSION 2026",
+        "link": "https://cdg08.fr/widgetkit/actualites-cs/carriere/473-cs-actualite-carriere-07-2026-arrete-n-2026-cs-250-mp-portant-inscription-sur-la-liste-daptitude-au-grade-de-redacteur-au-titre-de-la-promotion-interne-derogatoire-session-2026",
+        "pubDate": "Tue, 15 Dec 2026 15:54:28 GMT",
+        "description": "ARRETE N°2026/CS/250/MP PORTANT INSCRIPTION SUR LA LISTE D'APTITUDE AU GRADE DE REDACTEUR AU TITRE DE LA PROMOTION INTERNE DEROGATOIRE SESSION 2026 {phocadownload view=file|id=1887|target=b}{phocadownload view=filepreviewlink|id=1887|previewwidth=640|previewheight=480} ]]>",
+        "source": "RSS"
+      },
+      {
+        "title": "CS - ACTUALITE - CARRIERE - 06/2026 - ARRETE N°2026/CS/238/MP PORTANT INSCRIPTION SUR LA LISTE D&#039;APTITUDE AU GRADE D&#039;ANIMATEUR AU TITRE DE LA PROMOTION INTERNE SESSION 2026",
+        "link": "https://cdg08.fr/widgetkit/actualites-cs/carriere/472-cs-actualite-carriere-04-2026-arrete-n-2026-cs-238-mp-portant-inscription-sur-la-liste-daptitude-au-grade-danimateur-au-titre-de-la-promotion-interne-session-2026",
+        "pubDate": "Tue, 15 Dec 2026 15:49:12 GMT",
+        "description": "ARRETE N°2026/CS/251/MP PORTANT INSCRIPTION SUR LA LISTE D'APTITUDE AU GRADE D'ANIMATEUR AU TITRE DE LA PROMOTION INTERNE SESSION 2026 {phocadownload view=file|id=1888|text=Liste d'aptitude au titre de la promotion interne au grade d'animateur|target=b} {phocadownload view=filepreviewlink|id=1888|pr",
         "source": "RSS"
       },
       {
@@ -379,27 +400,6 @@
         "link": "https://cdg08.fr/widgetkit/actualites-cs/carriere/466-cs-actualite-carriere-03-2026-arrete-n-2026-cs-239-mp-portant-inscription-sur-la-liste-daptitude-au-grade-de-redacteur-au-titre-de-la-promotion-interne-derogatoire-session-2026",
         "pubDate": "Wed, 25 Nov 2026 08:55:46 GMT",
         "description": "ARRETE N°2026/CS/239/MP PORTANT INSCRIPTION SUR LA LISTE D'APTITUDE AU GRADE DE REDACTEUR AU TITRE DE LA PROMOTION INTERNE DEROGATOIRE SESSION 2026 {phocadownload view=file|id=1875|target=b}{phocadownload view=filepreviewlink|id=1875|previewwidth=640|previewheight=480} ]]>",
-        "source": "RSS"
-      },
-      {
-        "title": "AET - ACTUALITE - 29 - 2026 - ARRETE FIXANT LA LISTE DES CANDIDATS ADMIS A L&#039;EXAMEN PROFESSIONNEL D&#039;ADJOINT TECHNIQUE TERRITORIAL PRINCIPAL DE 2ème CLASSE",
-        "link": "https://cdg08.fr/features/actualites-aet/459-aet-actualite-29-2026-arrete-fixant-la-liste-des-candidats-admis-a-lexamen-professionnel-dadjoint-technique-territorial-principal-de-2eme-classe",
-        "pubDate": "Fri, 30 Oct 2026 10:40:15 GMT",
-        "description": "ARRETE FIXANT LA LISTE DES CANDIDATS ADMIS A L'EXAMEN PROFESSIONNEL D'ADJOINT TECHNIQUE TERRITORIAL PRINCIPAL DE 2ème CLASSE {phocadownload view=file|id=1857|text=ARRETE N° 2026/AET/231/PI LISTE DES CANDIDATS ADMIS A L'EXAMEN D'ADJOINT TECHNIQUE TERRITORIAL PRINCIPAL DE 2ème CLASSE|target=b}{phocado",
-        "source": "RSS"
-      },
-      {
-        "title": "CS - ACTUALITE - RETRAITE - 10-2026 : Atelier sur la réglementation retraite",
-        "link": "https://cdg08.fr/widgetkit/actualites-cs/retraite/457-cs-actualite-retraite-10-2026-atelier-sur-la-reglementation-retraite",
-        "pubDate": "Thu, 15 Oct 2026 12:52:15 GMT",
-        "description": "]]>",
-        "source": "RSS"
-      },
-      {
-        "title": "CS - ACTUALITE - ELECTION PROFESSIONNELLES 01-2026",
-        "link": "https://cdg08.fr/widgetkit/actualites-cs/carriere/456-cs-actualite-election-professionnelles-01-2026",
-        "pubDate": "Fri, 02 Oct 2026 14:30:49 GMT",
-        "description": "CONSULTER L'ENSEMBLE DES INFORMATIONS SUR NOTRE PAGE : ]]>",
         "source": "RSS"
       }
     ]
@@ -473,6 +473,12 @@
     "officialUrl": "http://www.cdg10.fr",
     "news": [
       {
+        "title": "Hommage à Colette Rota, présidente du CDG 10 de 2008 à 2020",
+        "link": "https://www.cdg10.fr/general/hommage-a-colette-rota-ancienne-presidente-du-cdg/",
+        "pubDate": "Tue, 15 Dec 2026 08:10:26 GMT",
+        "source": "RSS"
+      },
+      {
         "title": "Archives communales et intercommunales : un accompagnement au service des collectivités !",
         "link": "https://www.cdg10.fr/general/archives-communales-et-intercommunales-un-accompagnement-au-service-des-collectivites/",
         "pubDate": "Mon, 07 Dec 2026 07:42:33 GMT",
@@ -512,12 +518,6 @@
         "title": "SEEPH 2026 : favoriser l’accès à l’emploi territorial pour les personnes en situation de handicap.",
         "link": "https://www.cdg10.fr/general/seeph-2026-favoriser-lacces-a-lemploi-territorial-pour-les-personnes-en-situation-de-handicap/",
         "pubDate": "Wed, 18 Nov 2026 07:41:50 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Le CDG 10 présent à « Direction l’Emploi » au Stade de l’Aube !",
-        "link": "https://www.cdg10.fr/general/le-cdg-10-present-au-forum-direction-lemploi-au-stade-de-laube/",
-        "pubDate": "Thu, 05 Nov 2026 13:36:54 GMT",
         "source": "RSS"
       }
     ]
@@ -663,14 +663,14 @@
         "title": "Newsletter - Novembre / Décembre 2026",
         "link": "https://www.cdg14.fr/node/775",
         "pubDate": "Tue, 24 Nov 2026 15:06:30 GMT",
-        "description": "<span>Newsletter - Novembre / Décembre 2026</span> <div>Les informations essentielles de novembre !</div> <span><span>j.baril@cdg14.fr</span></span> <span><time datetime=\"2026-11-24T16:06:30+01:00\" title=\"Mardi 24 novembre 2026 - 16:06\">mar 24/11/2026 - 16:06</time> </span> <div><h4>🗳️ Comment vote",
+        "description": "<span>Newsletter - Novembre / Décembre 2026</span> <div>Les informations essentielles de novembre !</div> <span><span>j.baril@cdg14.fr</span></span> <span><time datetime=\"2026-11-24T16:06:30+01:00\" title=\"Mardi 24 novembre 2026 - 16:06\">mar 24/11/2026 - 16:06</time> </span> <div><h4>?️ Comment voter",
         "source": "RSS"
       },
       {
         "title": "Newsletter - Octobre 2026",
         "link": "https://www.cdg14.fr/node/724",
         "pubDate": "Fri, 09 Oct 2026 09:42:32 GMT",
-        "description": "<span>Newsletter - Octobre 2026</span> <div>Les informations essentielles d'octobre !</div> <span><span>j.baril@cdg14.fr</span></span> <span><time datetime=\"2026-10-09T11:42:32+02:00\" title=\"Vendredi 9 octobre 2026 - 11:42\">ven 09/10/2026 - 11:42</time> </span> <div><p><strong>📌 Les élections profe",
+        "description": "<span>Newsletter - Octobre 2026</span> <div>Les informations essentielles d'octobre !</div> <span><span>j.baril@cdg14.fr</span></span> <span><time datetime=\"2026-10-09T11:42:32+02:00\" title=\"Vendredi 9 octobre 2026 - 11:42\">ven 09/10/2026 - 11:42</time> </span> <div><p><strong>? Les élections profes",
         "source": "RSS"
       },
       {
@@ -770,6 +770,27 @@
     "officialUrl": "http://www.cdg16.fr",
     "news": [
       {
+        "title": "Guide sur les autorisations spéciales d’absence (DGCL, décembre 2026)",
+        "link": "https://www.cdg16.fr/2026/12/18/guide-sur-les-autorisations-speciales-dabsence-dgcl-decembre-2026/",
+        "pubDate": "Fri, 18 Dec 2026 07:24:38 GMT",
+        "description": "L’article Guide sur les autorisations spéciales d’absence (DGCL, décembre 2026) est apparu en premier sur CDG16 - Centre de Gestion de la Fonction Publique Territoriale de la Charente . ]]>",
+        "source": "RSS"
+      },
+      {
+        "title": "Nutri-collectivité 16",
+        "link": "https://www.cdg16.fr/2026/12/17/nutri-collectivite-16/",
+        "pubDate": "Thu, 17 Dec 2026 14:49:18 GMT",
+        "description": "L’article Nutri-collectivité 16 est apparu en premier sur CDG16 - Centre de Gestion de la Fonction Publique Territoriale de la Charente . ]]>",
+        "source": "RSS"
+      },
+      {
+        "title": "Synthèse nationale des indicateurs R.H.",
+        "link": "https://www.cdg16.fr/2026/12/16/synthese-nationale-des-indicateurs-r-h/",
+        "pubDate": "Wed, 16 Dec 2026 13:52:50 GMT",
+        "description": "L’article Synthèse nationale des indicateurs R.H. est apparu en premier sur CDG16 - Centre de Gestion de la Fonction Publique Territoriale de la Charente . ]]>",
+        "source": "RSS"
+      },
+      {
         "title": "Résultat des élections pro.",
         "link": "https://www.cdg16.fr/2026/12/10/resultat-des-elections-pro/",
         "pubDate": "Thu, 10 Dec 2026 17:48:26 GMT",
@@ -803,27 +824,6 @@
         "pubDate": "Thu, 26 Nov 2026 08:09:24 GMT",
         "description": "L’article Promotion interne : suppression de l’obligation de publication au Journal Officiel de certaines listes d’aptitude est apparu en premier sur CDG16 - Centre de Gestion de la Fonction Publique Territoriale de la Charente . ]]>",
         "source": "RSS"
-      },
-      {
-        "title": "Dossier individuel : Évolution de la nomenclature des documents figurant au dossier individuel géré sur support électronique",
-        "link": "https://www.cdg16.fr/2026/11/26/promotion-interne-suppression-de-lobligation-de-publication-au-journal-officiel-de-certaines-listes-daptitude/",
-        "pubDate": "Thu, 26 Nov 2026 07:58:01 GMT",
-        "description": "L’article Dossier individuel : Évolution de la nomenclature des documents figurant au dossier individuel géré sur support électronique est apparu en premier sur CDG16 - Centre de Gestion de la Fonction Publique Territoriale de la Charente . ]]>",
-        "source": "RSS"
-      },
-      {
-        "title": "Vous êtes agent territorial et souhaitez devenir Secrétaire général de mairie ?",
-        "link": "https://www.cdg16.fr/2026/11/24/vous-etes-agent-territorial-et-souhaitez-devenir-secretaire-general-de-mairie/",
-        "pubDate": "Tue, 24 Nov 2026 13:19:25 GMT",
-        "description": "L’article Vous êtes agent territorial et souhaitez devenir Secrétaire général de mairie ? est apparu en premier sur CDG16 - Centre de Gestion de la Fonction Publique Territoriale de la Charente . ]]>",
-        "source": "RSS"
-      },
-      {
-        "title": "Séance du CSFPT du 18 novembre 2026",
-        "link": "https://www.cdg16.fr/2026/11/20/seance-du-csfpt-du-18-novembre-2026/",
-        "pubDate": "Fri, 20 Nov 2026 10:03:48 GMT",
-        "description": "L’article Séance du CSFPT du 18 novembre 2026 est apparu en premier sur CDG16 - Centre de Gestion de la Fonction Publique Territoriale de la Charente . ]]>",
-        "source": "RSS"
       }
     ]
   },
@@ -832,6 +832,11 @@
     "dept": "17",
     "officialUrl": "http://www.cdg17.fr",
     "news": [
+      {
+        "title": "Résultats des élections professionnelles – Site officiel du Centre de gestion de la Charente-Maritime",
+        "link": "https://www.cdg17.fr/actualites/resultats-des-elections-professionnelles/",
+        "source": "HTML"
+      },
       {
         "title": "Accéder et évoluer dans la fonction publique territoriale",
         "link": "https://www.cdg17.fr/acceder-et-evoluer-dans-la-fonction-publique-territoriale/",
@@ -866,11 +871,6 @@
         "title": "Modes d’accès à la FPT",
         "link": "https://www.cdg17.fr/acceder-et-evoluer-dans-la-fonction-publique-territoriale/trouver-un-emploi/decouvrir-lemploi-territorial/modes-dacces-a-la-fpt/",
         "source": "HTML"
-      },
-      {
-        "title": "Consulter les offres",
-        "link": "https://www.cdg17.fr/acceder-et-evoluer-dans-la-fonction-publique-territoriale/trouver-un-emploi/proposer-ma-candidature/consulter-les-offres/",
-        "source": "HTML"
       }
     ]
   },
@@ -900,7 +900,7 @@
         "source": "HTML"
       },
       {
-        "title": "Flash info n°534 du 03 décembre 2026",
+        "title": "Flash info n°535 du 17 décembre 2026",
         "link": "https://www.cdg18.fr/le-cdg18/actualites.html",
         "source": "HTML"
       },
@@ -1162,6 +1162,24 @@
     "officialUrl": "http://www.cdg25.org",
     "news": [
       {
+        "title": "Absences pour raison de santé : le CDG25 vous accompagne dans le suivi de vos dossiers",
+        "link": "https://www.cdg25.org/prestation/absences-pour-raison-de-sante-le-cdg25-vous-accompagne-dans-le-suivi-de-vos-dossiers/",
+        "pubDate": "Thu, 17 Dec 2026 15:12:39 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "Avancements d’échelon du 1er trimestre 2027 : téléchargez les arrêtés",
+        "link": "https://www.cdg25.org/vient-de-paraitre/avancements-dechelon-du-1er-trimestre-2027-telechargez-les-arretes/",
+        "pubDate": "Wed, 16 Dec 2026 10:11:01 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "Webinaire : Du scrutin au mandat : les repères du dialogue social et du droit syndical",
+        "link": "https://www.cdg25.org/webinaire/webinaire-du-scrutin-au-mandat-les-reperes-du-dialogue-social-et-du-droit-syndical/",
+        "pubDate": "Wed, 16 Dec 2026 07:51:17 GMT",
+        "source": "RSS"
+      },
+      {
         "title": "Résultats des élections professionnelles 2026",
         "link": "https://www.cdg25.org/vient-de-paraitre/resultats-des-elections-professionnelles-2026/",
         "pubDate": "Thu, 10 Dec 2026 19:08:23 GMT",
@@ -1189,24 +1207,6 @@
         "title": "Autorisations Spéciales d’Absences : mettez-vous à jour en 2027 !",
         "link": "https://www.cdg25.org/vient-de-paraitre/autorisations-speciales-dabsences-mettez-vous-a-jour-en-2027/",
         "pubDate": "Wed, 25 Nov 2026 09:08:34 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Agence d’intérim : attention au calendrier de traitement des contrats en décembre !",
-        "link": "https://www.cdg25.org/prestation/agence-dinterim-attention-au-calendrier-de-traitement-des-contrats-en-decembre/",
-        "pubDate": "Thu, 19 Nov 2026 07:02:14 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Recensement 2027 : simplifiez vos démarches avec l’intérim !",
-        "link": "https://www.cdg25.org/vient-de-paraitre/recensement-2027-simplifiez-vos-demarches-avec-linterim/",
-        "pubDate": "Mon, 16 Nov 2026 16:42:56 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Cumul emploi-retraite : deux décrets précisent les nouvelles règles applicables à compter du 1er janvier 2027",
-        "link": "https://www.cdg25.org/vient-de-paraitre/cumul-emploi-retraite-deux-decrets-precisent-les-nouvelles-regles-applicables-a-compter-du-1er-janvier-2027/",
-        "pubDate": "Mon, 16 Nov 2026 11:08:00 GMT",
         "source": "RSS"
       }
     ]
@@ -1343,6 +1343,12 @@
     "officialUrl": "http://www.cdg28.fr",
     "news": [
       {
+        "title": "Promotion interne 2027",
+        "link": "https://www.cdg28.fr/promotion-interne-2027/",
+        "pubDate": "Tue, 15 Dec 2026 15:52:58 GMT",
+        "source": "RSS"
+      },
+      {
         "title": "Élections professionnelles 2026",
         "link": "https://www.cdg28.fr/elections-professionnelles-2026/",
         "pubDate": "Fri, 11 Dec 2026 13:27:15 GMT",
@@ -1352,12 +1358,6 @@
         "title": "Rapport Social Unique (RSU) 2025",
         "link": "https://www.cdg28.fr/rapport-social-unique-rsu-2025/",
         "pubDate": "Wed, 02 Dec 2026 08:00:00 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Nouvelle version du guide relatif au droit syndical",
-        "link": "https://www.cdg28.fr/nouvelle-version-du-guide-relatif-au-droit-syndical/",
-        "pubDate": "Thu, 15 Oct 2026 14:22:51 GMT",
         "source": "RSS"
       },
       {
@@ -1385,7 +1385,7 @@
         "source": "RSS"
       },
       {
-        "title": "Déclaration annuelle d’emploi des bénéficiaires de l’obligation d’emploi des travailleurs handicapés",
+        "title": "La déclaration d’emploi des travailleurs handicapés devient obligatoire pour tous les employeurs",
         "link": "https://www.cdg28.fr/declaration-annuelle-demploi-des-beneficiaires-de-lobligation-demploi-des-travailleurs-handicapes/",
         "pubDate": "Thu, 27 Feb 2025 14:43:41 GMT",
         "source": "RSS"
@@ -1581,10 +1581,10 @@
         "source": "RSS"
       },
       {
-        "title": "Les rendez-vous du CDG",
-        "link": "https://cdg32.fr/actualites/les-rendez-vous-du-cdg/",
+        "title": "Clap de fin pour les rendez-vous du CDG !",
+        "link": "https://cdg32.fr/actualites/clap-de-fin-pour-les-rendez-vous-du-cdg/",
         "pubDate": "Mon, 26 Oct 2026 09:57:13 GMT",
-        "description": "The post Les rendez-vous du CDG appeared first on Centre de Gestion du Gers . ]]>",
+        "description": "The post Clap de fin pour les rendez-vous du CDG ! appeared first on Centre de Gestion du Gers . ]]>",
         "source": "RSS"
       },
       {
@@ -1608,6 +1608,12 @@
     "dept": "33",
     "officialUrl": "http://www.cdg33.fr",
     "news": [
+      {
+        "title": "Autorisations spéciales d’absence : Parution du guide de la DGAFP",
+        "link": "https://www.cdg33.fr/cdg-33/actualites/autorisations-speciales-dabsence-parution-du-guide-de-la-dgafp/",
+        "pubDate": "Fri, 18 Dec 2026 12:02:01 GMT",
+        "source": "RSS"
+      },
       {
         "title": "PAIES : Plafond de Sécurité sociale le 01/01/2027",
         "link": "https://www.cdg33.fr/cdg-33/actualites/paies-plafond-de-securite-sociale-le-01-01-2027/",
@@ -1648,12 +1654,6 @@
         "title": "SMIC au 1er décembre 2026 et indemnité différentielle",
         "link": "https://www.cdg33.fr/cdg-33/actualites/smic-au-1er-decembre-2026-et-indemnite-differentielle/",
         "pubDate": "Fri, 27 Nov 2026 16:22:25 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Interview croisée",
-        "link": "https://www.cdg33.fr/cdg-33/actualites/interview-croisee/",
-        "pubDate": "Tue, 24 Nov 2026 09:59:09 GMT",
         "source": "RSS"
       }
     ]
@@ -1878,10 +1878,24 @@
     "officialUrl": "http://www.cdgjura.fr/",
     "news": [
       {
+        "title": "Dématérialisation des saisines du Conseil médical",
+        "link": "https://www.cdgjura.fr/saisine-du-conseil-medical/",
+        "pubDate": "Fri, 18 Dec 2026 10:21:39 GMT",
+        "description": "A compter du 1er janvier 2027, les saisines du Conseil médical seront dématérialisées et adressées au secrétariat de cette instance à partir du logiciel ARKETEAM. Ce logiciel déjà utilisé pour la déclaration des cotisations au CDG39, comprendra le nouveau module Net-CMCR. Les fonctionnalités d’ARKET",
+        "source": "RSS"
+      },
+      {
+        "title": "Fermeture du Centre de gestion du Jura",
+        "link": "https://www.cdgjura.fr/fermeture-du-centre-de-gestion-du-jura-5/",
+        "pubDate": "Tue, 15 Dec 2026 07:28:24 GMT",
+        "description": "Les services du Centre de gestion du Jura seront fermés du 28 au 31 décembre 2026. The post Fermeture du Centre de gestion du Jura appeared first on Centre de Gestion du Jura . ]]>",
+        "source": "RSS"
+      },
+      {
         "title": "Élections professionnelles 2026",
         "link": "https://www.cdgjura.fr/elections-professionnelles-2026-2/",
         "pubDate": "Fri, 11 Dec 2026 09:55:14 GMT",
-        "description": "Les résultats des élections professionnelles du 10 décembre 2026 sont consultables ci-dessous : The post Élections professionnelles 2026 appeared first on Centre de Gestion du Jura . ]]>",
+        "description": "Les résultats des élections professionnelles du 10 décembre 2026 sont consultables ci-dessous : Résultats CAP catégorie A Résultats CAP catégorie B Résultats CAP catégorie C Résultats CCP Résultats CST The post Élections professionnelles 2026 appeared first on Centre de Gestion du Jura . ]]>",
         "source": "RSS"
       },
       {
@@ -1895,7 +1909,7 @@
         "title": "Offres d’emploi au Centre de gestion du Jura",
         "link": "https://www.cdgjura.fr/offres-demploi-au-centre-de-gestion-du-jura/",
         "pubDate": "Thu, 15 Oct 2026 09:33:07 GMT",
-        "description": "Le CDG39 recherche des candidats afin d’honorer les postes cités ci-dessous. Le détail des offres peut être consulté en cliquant sur ces emplois. The post Offres d’emploi au Centre de gestion du Jura appeared first on Centre de Gestion du Jura . ]]>",
+        "description": "Le CDG39 recherche des candidats afin d’honorer les postes cités ci-dessous. Le détail des offres peut être consulté en cliquant sur ces emplois. Infirmière en santé au travail F/H Ergonome – Psychologue du travail F/H Gestionnaire Carrière/Retraite/Conseil médical F/H The post Offres d’emploi au Ce",
         "source": "RSS"
       },
       {
@@ -1917,20 +1931,6 @@
         "link": "https://www.cdgjura.fr/composition-du-conseil-dadministration/",
         "pubDate": "Tue, 22 Sep 2026 09:42:30 GMT",
         "description": "Suite aux élections du 25 juin 2026, la nouvelle composition du Conseil d’administration du Centre de gestion du Jura pour le mandat 2026-2032, est consultable en cliquant ICI. The post Composition du Conseil d’administration du CDG39 appeared first on Centre de Gestion du Jura . ]]>",
-        "source": "RSS"
-      },
-      {
-        "title": "Réunion assistants et conseillers de prévention",
-        "link": "https://www.cdgjura.fr/reunion-assistants-et-conseillers-de-prevention/",
-        "pubDate": "Wed, 26 Aug 2026 07:27:54 GMT",
-        "description": "La prochaine réunion des assistants et conseillers de prévention aura lieu le mardi 6 octobre 2026 à compter de 09h00 (salle du Conseil, Bâtiment Le Jouef à Champagnole – contact : Christelle VILLET 06.35.43.29.74). The post Réunion assistants et conseillers de prévention appeared first on Centre de",
-        "source": "RSS"
-      },
-      {
-        "title": "Congés pour raisons de santé et temps partiel thérapeutique",
-        "link": "https://www.cdgjura.fr/conges-pour-raisons-de-sante-et-temps-partiel-therapeutique/",
-        "pubDate": "Tue, 11 Aug 2026 09:27:53 GMT",
-        "description": "Le décret n°2026-705 du 29 juillet 2026, modifie les règles de gestion des congés pour raisons de santé et du temps partiel thérapeutique. Il transpose aux agents de la fonction publique certaines mesures applicables aux salariés en arrêt pour raisons médicales. Une évolution de la procédure afféren",
         "source": "RSS"
       }
     ]
@@ -2116,8 +2116,8 @@
       {
         "title": "Élections professionnelles 2026",
         "link": "https://www.cdg43.fr/elections-professionnelles-2026/",
-        "pubDate": "Fri, 11 Dec 2026 15:54:02 GMT",
-        "description": "Découvrez les résultats du scrutin ! The post Élections professionnelles 2026 appeared first on cdg43 . ]]>",
+        "pubDate": "Thu, 17 Dec 2026 14:27:52 GMT",
+        "description": "À la suite des élections professionnelles du 10 décembre 2026, découvrez les résultats du scrutin ainsi que les listes des nouveaux représentants du personnel élus ! The post Élections professionnelles 2026 appeared first on cdg43 . ]]>",
         "source": "RSS"
       },
       {
@@ -2212,9 +2212,9 @@
         "source": "HTML"
       },
       {
-        "title": "Élections professionnelles : les résultats ! Élections professionnelles 2026 - Résultats pour les instances placées auprès du Centre de Gestion 10 Déc 2026 voir l'actualité",
-        "link": "https://www.cdg44.fr/actualites/elections-professionnelles-les-resultats",
-        "pubDate": "Thu, 10 Dec 2026 00:00:00 GMT",
+        "title": "Evolution des règles de cumul emploi-retraite au 1er janvier 2027 Publication de deux décrets permettant d'appliquer la réforme du régime de cumul emploi-retraite introduite par la loi de financement de la sécurité sociale pour 2026, dans le but d'harmoniser le dispositif de cumul entre les régimes de retraite. 16 Déc 2026 voir l'actualité",
+        "link": "https://www.cdg44.fr/actualites/evolution-des-regles-de-cumul-emploi-retraite-au-1er-janvier-2027",
+        "pubDate": "Wed, 16 Dec 2026 00:00:00 GMT",
         "source": "HTML"
       }
     ]
@@ -2224,6 +2224,18 @@
     "dept": "45",
     "officialUrl": "http://www.cdg45.fr",
     "news": [
+      {
+        "title": "Incident sur les Simulations de retraite CNRACL",
+        "link": "https://www.cdg45.fr/incident-sur-les-simulations-de-retraite-cnracl/",
+        "pubDate": "Fri, 18 Dec 2026 08:15:10 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "Résultats des élections professionnelles 2026",
+        "link": "https://www.cdg45.fr/resultats-des-elections-professionnelles-2026/",
+        "pubDate": "Mon, 14 Dec 2026 10:21:51 GMT",
+        "source": "RSS"
+      },
       {
         "title": "Formulaires de promotion interne 2027",
         "link": "https://www.cdg45.fr/formulaires-de-promotion-interne-2027/",
@@ -2259,18 +2271,6 @@
         "link": "https://www.cdg45.fr/elections-professionnelles-comment-voter-par-internet/",
         "pubDate": "Wed, 14 Oct 2026 07:05:13 GMT",
         "source": "RSS"
-      },
-      {
-        "title": "Calendriers prévisionnels des CAP – CCP – CST 2027",
-        "link": "https://www.cdg45.fr/calendriers-previsionnels-des-cap-ccp-cst-2027/",
-        "pubDate": "Thu, 01 Oct 2026 12:00:48 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "DYSférents, DYSponibles, DYScrets, la neurodiversité est une force, en savoir plus sur la dyslexie et la dysorthographie",
-        "link": "https://www.cdg45.fr/dysferents-dysponibles-dyscrets-la-neurodiversite-est-une-force-en-savoir-plus-sur-la-dyslexie-et-la-dysorthographie/",
-        "pubDate": "Thu, 01 Oct 2026 05:30:22 GMT",
-        "source": "RSS"
       }
     ]
   },
@@ -2279,6 +2279,25 @@
     "dept": "46",
     "officialUrl": "http://www.cdg46.fr",
     "news": [
+      {
+        "title": "Recensement des besoins prévisionnels en concours et examens professionelles session 2027",
+        "link": "https://www.cdg46.fr/detail/recensement-des-besoins-previsionnels-en-concours-et-examens-professionelles-session-2027",
+        "pubDate": "Wed, 16 Dec 2026 07:47:25 GMT",
+        "description": "Comme chaque année le CDG46 procède au recensement des besoins des collectivités et établissements publics du Lot afin d’établir le calendrier prévisionnel des concours et examens professionnels. Ce recensement est extrêmement important car il permet de déterminer l’opportunité d’organiser ou non ce",
+        "source": "RSS"
+      },
+      {
+        "title": "Promotion interne « dérogatoire » 2026 secrétaires généraux de mairie",
+        "link": "https://www.cdg46.fr/detail/promotion-interne-derogatoire-2026-secretaires-generaux-de-mairie",
+        "pubDate": "Tue, 15 Dec 2026 10:12:12 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "Promotion interne 2026",
+        "link": "https://www.cdg46.fr/detail/promotion-interne-2026",
+        "pubDate": "Tue, 15 Dec 2026 09:38:36 GMT",
+        "source": "RSS"
+      },
       {
         "title": "RESULTATS DES ELECTIONS PROFESSIONNELLES",
         "link": "https://www.cdg46.fr/detail/resultats-des-elections-professionnelles",
@@ -2292,6 +2311,12 @@
         "source": "RSS"
       },
       {
+        "title": "Actualisation de la note relative à l’indemnité compensatrice de congés payés",
+        "link": "https://www.cdg46.fr/detail/actualisation-de-la-note-relative-a-lindemnite-compensatrice-de-conges-payes",
+        "pubDate": "Tue, 08 Dec 2026 14:03:08 GMT",
+        "source": "RSS"
+      },
+      {
         "title": "Vous avez perdu votre identifiant ou vous ne l'avez pas reçu ?",
         "link": "https://www.cdg46.fr/detail/vous-avez-perdu-votre-identifiant-ou-vous-ne-lavez-pas-recu",
         "pubDate": "Thu, 03 Dec 2026 07:57:00 GMT",
@@ -2302,32 +2327,6 @@
         "title": "Revalorisation du SMIC",
         "link": "https://www.cdg46.fr/detail/revalorisation-du-smic",
         "pubDate": "Mon, 30 Nov 2026 15:20:52 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Formation-promotion : devenir secrétaire général de mairie",
-        "link": "https://www.cdg46.fr/detail/formation-promotion-devenir-secretaire-general-de-mairie",
-        "pubDate": "Mon, 30 Nov 2026 10:39:19 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Actualités juridiques Novembre 2026",
-        "link": "https://www.cdg46.fr/detail/actualites-juridiques-novembre-2026",
-        "pubDate": "Fri, 27 Nov 2026 13:43:10 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Dernieres dates 2026 : ne manquez pas nos webinaires gratuits !",
-        "link": "https://5p4mi.r.sp1-brevo.net/mk/mr/sh/SMJz09SDriOHUOimpMiHwKJFYhGd/BYNzo-Ns3hJ_",
-        "pubDate": "Thu, 26 Nov 2026 09:16:53 GMT",
-        "description": "Deux dates pour mieux comprendre l'accessibilité numérique et passer à l'action !",
-        "source": "RSS"
-      },
-      {
-        "title": "J-8 ! LES ÉLECTIONS PROFESSIONNELLES APPROCHENT",
-        "link": "https://www.cdg46.fr/detail/j-8-les-elections-professionnelles-approchent",
-        "pubDate": "Tue, 24 Nov 2026 07:26:29 GMT",
-        "description": "Petite exclusivité avant l’ouverture officielle !",
         "source": "RSS"
       }
     ]
@@ -2385,6 +2384,20 @@
     "officialUrl": "http://www.cdg48.fr",
     "news": [
       {
+        "title": "Auxiliaire de puériculture – CCGCC – Ref-2026-49",
+        "link": "https://www.cdg48.fr/emploi/auxiliaire-de-puericulture-ccgcc-ref-2026-49/",
+        "pubDate": "Thu, 17 Dec 2026 08:41:52 GMT",
+        "description": "La communauté de communes Gorges Causses Cévennes recrute un(e) auxiliaire de puériculture pour les crèches de Florac et Sainte Enimie - 35h/sem L’article Auxiliaire de puériculture – CCGCC – Ref-2026-49 est apparu en premier sur Site internet du Centre de Gestion de la Fonction Publique Territorial",
+        "source": "RSS"
+      },
+      {
+        "title": "Agent social – H/F – CCGCC – Ref-2026-48",
+        "link": "https://www.cdg48.fr/emploi/agent-social-h-f-ccgcc-ref-2026-48/",
+        "pubDate": "Thu, 17 Dec 2026 08:40:54 GMT",
+        "description": "La communauté de communes Gorges Causses Cévennes recrute un agent social (H/F) pour les crèches de Florac et Sainte Enimie - 35h/sem L’article Agent social – H/F – CCGCC – Ref-2026-48 est apparu en premier sur Site internet du Centre de Gestion de la Fonction Publique Territoriale de la Lozère . ]]",
+        "source": "RSS"
+      },
+      {
         "title": "RESULTATS DES ÉLECTIONS PROFESSIONNELLES 2026",
         "link": "https://www.cdg48.fr/la-vie-de-la-ftp/elections-professionnelles-2026-resultats-pour-les-instances-placees-aupres-du-centre-de-gestion/",
         "pubDate": "Fri, 11 Dec 2026 13:54:56 GMT",
@@ -2413,10 +2426,10 @@
         "source": "RSS"
       },
       {
-        "title": "Secrétaire général de mairie H/F Châteauneuf de Randon – Ref-2026-46",
+        "title": "Secrétaire général de mairie H/F Châteauneuf de Randon – Ref-2026-47",
         "link": "https://www.cdg48.fr/emploi/secretaire-general-de-mairie-h-f-chateauneuf-de-randon-ref-2026-46/",
         "pubDate": "Fri, 04 Dec 2026 15:17:23 GMT",
-        "description": "La mairie de Châteauneuf de Randon recrute dès que possible Un secrétaire général de mairie H/F Poste à temps complet Par voie statutaire - grade de rédacteur et défaut par voie contractuelle L’article Secrétaire général de mairie H/F Châteauneuf de Randon – Ref-2026-46 est apparu en premier sur Sit",
+        "description": "La mairie de Châteauneuf de Randon recrute dès que possible Un secrétaire général de mairie H/F Poste à temps complet Par voie statutaire - grade de rédacteur et défaut par voie contractuelle L’article Secrétaire général de mairie H/F Châteauneuf de Randon – Ref-2026-47 est apparu en premier sur Sit",
         "source": "RSS"
       },
       {
@@ -2424,20 +2437,6 @@
         "link": "https://www.cdg48.fr/stage/stage-au-sein-de-la-direction-des-affaires-financieres-h-f-hopital-lozere-ref-2026-46/",
         "pubDate": "Thu, 03 Dec 2026 08:33:01 GMT",
         "description": "Dans l’optique de la relance des dialogues de gestion avec les pôles médicaux et d’audit externes se déroulant sur six mois, prévus à compter de 2027, l’Hôpital de la Lozère souhaite accueillir un (ou une) stagiaire au sein de la direction des affaires financières et du contrôle de gestion. L’articl",
-        "source": "RSS"
-      },
-      {
-        "title": "Agent d’entretien des réseaux d’eau potable et d’assainissement H/F – CCGCC – Réf – 2026-45",
-        "link": "https://www.cdg48.fr/emploi/agent-dentretien-des-reseaux-deau-potable-et-dassainissement-h-f-ccgcc-ref-2026-45/",
-        "pubDate": "Fri, 20 Nov 2026 13:39:42 GMT",
-        "description": "La Communauté de Communes Gorges Causses Cévennes recrute pour le 18 janvier 2027 un agent d'entretien des réseaux d'eau potable et d'assainissement H/F. Cadre d’emploi d’agent de maîtrise Poste à temps complet : 35 heures L’article Agent d’entretien des réseaux d’eau potable et d’assainissement H/F",
-        "source": "RSS"
-      },
-      {
-        "title": "Flash 2026 15 du service statut-carrières",
-        "link": "https://www.cdg48.fr/employeur-public/flash-2026-15-du-service-statut-carrieres/",
-        "pubDate": "Mon, 16 Nov 2026 14:40:58 GMT",
-        "description": "Ce contenu est restreint. L’article Flash 2026 15 du service statut-carrières est apparu en premier sur Site internet du Centre de Gestion de la Fonction Publique Territoriale de la Lozère . ]]>",
         "source": "RSS"
       }
     ]
@@ -2503,6 +2502,34 @@
     "officialUrl": "http://www.cdg50.fr",
     "news": [
       {
+        "title": "Financement des frais de formation des apprentis par le CNFPT : campagne 2027",
+        "link": "https://cdg50.fr/financement-des-frais-de-formation-des-apprentis-par-le-cnfpt-campagne-2027/",
+        "pubDate": "Fri, 18 Dec 2026 08:38:04 GMT",
+        "description": "Pour l’année 2027, le CNFPT prendra en charge les frais de formation de 5 000 nouveaux contrats d’apprentis. Pour pouvoir prétendre au financement des frais… L’article Financement des frais de formation des apprentis par le CNFPT : campagne 2027 est apparu en premier sur CDG50 . ]]>",
+        "source": "RSS"
+      },
+      {
+        "title": "Résultats des élections professionnelles 2026",
+        "link": "https://cdg50.fr/resultats-des-elections-professionnelles-2026/",
+        "pubDate": "Fri, 11 Dec 2026 15:48:41 GMT",
+        "description": "Le scrutin des élections professionnelles s’est déroulé du 3 décembre 2026 à 8h au 10 décembre 2026 à 17h, afin de renouveler les représentants des… L’article Résultats des élections professionnelles 2026 est apparu en premier sur CDG50 . ]]>",
+        "source": "RSS"
+      },
+      {
+        "title": "Taux de cotisation 2027 au CDG 50",
+        "link": "https://cdg50.fr/taux-de-cotisation-2027-au-cdg-50/",
+        "pubDate": "Tue, 08 Dec 2026 09:04:00 GMT",
+        "description": "Le conseil d’administration du Centre de gestion de la Manche a fixé le taux de cotisation à ses services pour les collectivités et établissements publics… L’article Taux de cotisation 2027 au CDG 50 est apparu en premier sur CDG50 . ]]>",
+        "source": "RSS"
+      },
+      {
+        "title": "Journée de la laïcité : les réponses à vos questions",
+        "link": "https://cdg50.fr/journee-laicite-reponses-a-vos-questions/",
+        "pubDate": "Tue, 08 Dec 2026 06:17:17 GMT",
+        "description": "Peut-on installer un sapin de Noël au sein d’une crèche municipale ? Un candidat à un emploi public peut-il se présenter avec un signe religieux… L’article Journée de la laïcité : les réponses à vos questions est apparu en premier sur CDG50 . ]]>",
+        "source": "RSS"
+      },
+      {
         "title": "Cumul emploi-retraite : ce qui change au 1er janvier 2027",
         "link": "https://cdg50.fr/cumul-emploi-retraite-ce-qui-change-au-1er-janvier-2027/",
         "pubDate": "Thu, 03 Dec 2026 10:34:41 GMT",
@@ -2528,34 +2555,6 @@
         "link": "https://cdg50.fr/publication-des-tableaux-annuels-davancement-de-grade-4e-trimestre-2026/",
         "pubDate": "Wed, 02 Dec 2026 08:05:55 GMT",
         "description": "Conformément aux dispositions de l’article L.522-26 du Code général de la Fonction publique, le Centre de gestion de la Manche continue d’assurer la publicité des… L’article Publication des tableaux annuels d’avancement de grade — 4e trimestre 2026 est apparu en premier sur CDG50 . ]]>",
-        "source": "RSS"
-      },
-      {
-        "title": "Augmentation du SMIC au 1er décembre 2026 – Indemnité différentielle à appliquer",
-        "link": "https://cdg50.fr/augmentation-du-smic-au-1er-decembre-2026-indemnite-differentielle-a-appliquer/",
-        "pubDate": "Thu, 26 Nov 2026 09:14:37 GMT",
-        "description": "A compter du 1er décembre 2026 : Depuis le 1er janvier 2024, l’indice de rémunération minimum est fixé à l’indice majoré 366, soit une rémunération mensuelle… L’article Augmentation du SMIC au 1er décembre 2026 – Indemnité différentielle à appliquer est apparu en premier sur CDG50 . ]]>",
-        "source": "RSS"
-      },
-      {
-        "title": "Formation secrétaire général de mairie : ouverture des inscriptions pour la prochaine session !",
-        "link": "https://cdg50.fr/formation-2027-sgm/",
-        "pubDate": "Mon, 16 Nov 2026 14:15:00 GMT",
-        "description": "Vous souhaitez vous investir dans la vie des collectivités territoriales et exercer un métier polyvalent, au cœur de l’action communale ? Le Centre de gestion… L’article Formation secrétaire général de mairie : ouverture des inscriptions pour la prochaine session ! est apparu en premier sur CDG50 . ",
-        "source": "RSS"
-      },
-      {
-        "title": "Référent déontologue de l’élu : délibérez dès que possible",
-        "link": "https://cdg50.fr/referent-deontologue-de-lelu-deliberez-avant-le-1er-janvier-2027/",
-        "pubDate": "Fri, 06 Nov 2026 09:58:42 GMT",
-        "description": "Depuis le 1er juin 2023, les collectivités territoriales et établissements publics doivent désigner leur référent déontologue de l’élu. Ce référent est chargé d’apporter à l’élu… L’article Référent déontologue de l’élu : délibérez dès que possible est apparu en premier sur CDG50 . ]]>",
-        "source": "RSS"
-      },
-      {
-        "title": "Cumul d’activité – Nouvelle activité accessoire possible",
-        "link": "https://cdg50.fr/cumul-dactivite-nouvelle-activite-accessoire-possible/",
-        "pubDate": "Mon, 02 Nov 2026 11:11:08 GMT",
-        "description": "Afin de répondre à la pénurie d’assistants familiaux, le décret n° 2026-1011 du 28 octobre 2026 (JO du 30/10/2026) ajoute une 13ème activité accessoire à… L’article Cumul d’activité – Nouvelle activité accessoire possible est apparu en premier sur CDG50 . ]]>",
         "source": "RSS"
       }
     ]
@@ -2673,18 +2672,18 @@
         "source": "HTML"
       },
       {
-        "title": "Journée mondiale de la laïcité et webinaire 09 déc. 2026",
-        "link": "https://www.cdg53.fr/centre-de-gestion-mayenne/actualites/journee-mondiale-de-la-laicite-et-webinaire",
+        "title": "Fermeture du CDG - Noël 21 déc. 2026",
+        "link": "https://www.cdg53.fr/centre-de-gestion-mayenne/actualites/fermeture-du-cdg-noel",
         "source": "HTML"
       },
       {
-        "title": "Revalorisation du SMIC 30 nov. 2026",
-        "link": "https://www.cdg53.fr/centre-de-gestion-mayenne/actualites/revalorisation-du-smic",
+        "title": "Fermeture du CDG 21 déc. 2026",
+        "link": "https://www.cdg53.fr/centre-de-gestion-mayenne/actualites/fermeture-du-cdg",
         "source": "HTML"
       },
       {
-        "title": "Assurance statutaire - formation à Vivinter 26 nov. 2026",
-        "link": "https://www.cdg53.fr/centre-de-gestion-mayenne/actualites/assurance-statutaire-formation-a-vivinter",
+        "title": "RISQUE AMIANTE : élus, comment agir pour protéger vos agents et sécuriser vos interventions ? 15 déc. 2026",
+        "link": "https://www.cdg53.fr/centre-de-gestion-mayenne/actualites/risque-amiante-elus-comment-agir-pour-proteger-vos-agents-et-securiser-vos-interventions",
         "source": "HTML"
       },
       {
@@ -2693,13 +2692,13 @@
         "source": "HTML"
       },
       {
-        "title": "ELECTIONS PRO - votez, du 3 au 10 décembre 24 nov. 2026",
-        "link": "https://www.cdg53.fr/centre-de-gestion-mayenne/actualites/elections-pro-votez-du-3-au-10-decembre",
+        "title": "Journée mondiale de la laïcité et webinaire 09 déc. 2026",
+        "link": "https://www.cdg53.fr/centre-de-gestion-mayenne/actualites/journee-mondiale-de-la-laicite-et-webinaire",
         "source": "HTML"
       },
       {
-        "title": "ELECTIONS PRO - du 3 au 10 décembre, votez 20 nov. 2026",
-        "link": "https://www.cdg53.fr/centre-de-gestion-mayenne/actualites/elections-pro-du-3-au-10-decembre-votez",
+        "title": "Revalorisation du SMIC 30 nov. 2026",
+        "link": "https://www.cdg53.fr/centre-de-gestion-mayenne/actualites/revalorisation-du-smic",
         "source": "HTML"
       }
     ]
@@ -2710,27 +2709,27 @@
     "officialUrl": "https://54.cdgplus.fr",
     "news": [
       {
-        "title": "Nos services seront indisponibles le 15 décembre 2026",
-        "link": "https://54.cdgplus.fr/nos-services-seront-indisponibles-le-30-juin-2025/",
-        "pubDate": "Thu, 10 Dec 2026 10:52:57 GMT",
+        "title": "On vous souhaite de joyeuses fêtes !",
+        "link": "https://54.cdgplus.fr/on-vous-souhaite-de-joyeuses-fetes/",
+        "pubDate": "Fri, 18 Dec 2026 14:24:43 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "Élections professionnelles 2026",
+        "link": "https://54.cdgplus.fr/elections-professionnelles-2026-2/",
+        "pubDate": "Thu, 17 Dec 2026 09:44:10 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "Actualités juridiques et statutaires",
+        "link": "https://54.cdgplus.fr/actualites-juridiques-et-statutaires-2/",
+        "pubDate": "Mon, 14 Dec 2026 08:34:29 GMT",
         "source": "RSS"
       },
       {
         "title": "Journée nationale de la Laïcité",
         "link": "https://54.cdgplus.fr/journee-nationale-de-la-laicite/",
         "pubDate": "Tue, 08 Dec 2026 23:05:00 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Élections professionnelles 2026",
-        "link": "https://54.cdgplus.fr/elections-professionnelles-2026-2/",
-        "pubDate": "Thu, 03 Dec 2026 08:32:47 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Actualités juridiques et statutaires",
-        "link": "https://54.cdgplus.fr/actualites-juridiques-et-statutaires-2/",
-        "pubDate": "Mon, 23 Nov 2026 08:34:29 GMT",
         "source": "RSS"
       },
       {
@@ -2746,15 +2745,15 @@
         "source": "RSS"
       },
       {
-        "title": "Elections professionnelles 2026",
-        "link": "https://54.cdgplus.fr/elections-professionnelles-2026/",
-        "pubDate": "Fri, 30 Oct 2026 14:15:17 GMT",
-        "source": "RSS"
-      },
-      {
         "title": "Inscrivez-vous aux prochaines séances de codeveloppement !",
         "link": "https://54.cdgplus.fr/inscrivez-vous-aux-prochaines-seances-de-codeveloppement/",
         "pubDate": "Fri, 25 Sep 2026 07:44:40 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "Offre de formation",
+        "link": "https://54.cdgplus.fr/catalogue-de-formation-4-nouvelles-formations-sont-ouvertes/",
+        "pubDate": "Mon, 24 Aug 2026 07:06:02 GMT",
         "source": "RSS"
       }
     ]
@@ -2765,7 +2764,7 @@
     "officialUrl": "http://www.cdg55.fr",
     "news": [
       {
-        "title": "Fermeture exceptionnelle du centre de gestion du 28 décembre au 4 janvier",
+        "title": "Fermeture exceptionnelle du centre de gestion du 28 décembre au 1 janvier",
         "link": "https://55.cdgplus.fr/fermeture-exceptionnelle-du-centre-de-gestion-du-28-decembre-au-4-janvier/",
         "pubDate": "Thu, 10 Dec 2026 15:45:57 GMT",
         "source": "RSS"
@@ -2783,15 +2782,15 @@
         "source": "RSS"
       },
       {
-        "title": "Élections professionnelles 2026 : votez en ligne du 3 au 10 décembre",
-        "link": "https://55.cdgplus.fr/elections-professionnelles/",
-        "pubDate": "Tue, 24 Nov 2026 10:02:07 GMT",
-        "source": "RSS"
-      },
-      {
         "title": "⚠ Evolutions réglementaires – Arrêts maladie et temps partiel thérapeutique",
         "link": "https://55.cdgplus.fr/%e2%9a%a0-evolutions-reglementaires-arrets-maladie-et-temps-partiel-therapeutique/",
         "pubDate": "Mon, 31 Aug 2026 14:26:54 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "Élections professionnelles 2026 : votez en ligne du 3 au 10 décembre",
+        "link": "https://55.cdgplus.fr/elections-professionnelles/",
+        "pubDate": "Tue, 24 Nov 2026 10:02:07 GMT",
         "source": "RSS"
       },
       {
@@ -2883,6 +2882,13 @@
     "officialUrl": "http://www.cdg57.fr",
     "news": [
       {
+        "title": "Saisines du Conseil médical : la dématérialisation est désormais la règle",
+        "link": "https://www.cdg57.fr/saisines-du-conseil-medical-la-dematerialisation-est-desormais-la-regle/",
+        "pubDate": "Mon, 14 Dec 2026 13:25:21 GMT",
+        "description": "Cet article Saisines du Conseil médical : la dématérialisation est désormais la règle est apparu en premier sur Centre de Gestion de la Moselle - CDG57 - Fonction Publique Territoriale . ]]>",
+        "source": "RSS"
+      },
+      {
         "title": "Campagne DOETH : changements majeurs en 2027",
         "link": "https://www.cdg57.fr/campagne-doeth-changements-majeurs-en-2027/",
         "pubDate": "Wed, 09 Dec 2026 13:16:38 GMT",
@@ -2930,13 +2936,6 @@
         "pubDate": "Fri, 02 Oct 2026 09:41:47 GMT",
         "description": "Depuis 2016, le CDG57 organise chaque année un colloque consacré à une thématique de prévention des risques professionnels. Cet événement offre aux élus et aux personnels des collectivités un temps d’échange privilégié autour des sujets d’actualité du secteur. Cette année, le colloque se tiendra le ",
         "source": "RSS"
-      },
-      {
-        "title": "Dématérialisation des saisines du Conseil Médical",
-        "link": "https://www.cdg57.fr/dematerialisation-des-saisines-du-conseil-medical/",
-        "pubDate": "Fri, 02 Oct 2026 08:14:30 GMT",
-        "description": "Le CDG57 poursuit sa démarche d’amélioration de la qualité de service avec la dématérialisation des saisines du Conseil Médical, via le logiciel AGIRHE. Les collectivités pourront désormais déposer leurs saisines en ligne, en remplacement de l’envoi postal des formulaires et pièces non médicales ; l",
-        "source": "RSS"
       }
     ]
   },
@@ -2970,6 +2969,12 @@
       {
         "title": "Voir toutes les actualités",
         "link": "https://www.cdg59.fr/actualites",
+        "source": "HTML"
+      },
+      {
+        "title": "Guide de la DGAFP relatif au régime des autorisations spéciales d'absence dans la fonction publique",
+        "link": "https://www.cdg59.fr/actualites/page-detaillee/guide-de-la-dgafp-relatif-au-regime-des-autorisations-speciales-dabsence-dans-la-fonction-publique",
+        "pubDate": "Fri, 18 Dec 2026 00:00:00 GMT",
         "source": "HTML"
       },
       {
@@ -3007,12 +3012,6 @@
         "link": "https://www.cdg59.fr/actualites/page-detaillee/indisponibilite-de-certains-services-du-cdg-en-ligne",
         "pubDate": "Thu, 22 Oct 2026 00:00:00 GMT",
         "source": "HTML"
-      },
-      {
-        "title": "Semaine Européenne pour l'Emploi des Personnes Handicapées 2026 : le CDG 59 se mobilise !",
-        "link": "https://www.cdg59.fr/actualites/page-detaillee/seeph-le-cdg-59-se-mobilise",
-        "pubDate": "Mon, 19 Oct 2026 00:00:00 GMT",
-        "source": "HTML"
       }
     ]
   },
@@ -3021,6 +3020,30 @@
     "dept": "60",
     "officialUrl": "http://www.cdg60.com",
     "news": [
+      {
+        "title": "CONNEXIONS, LA LETTRE D’ACTUALITES DE DECEMBRE DU CDG60, EST DISPONIBLE !",
+        "link": "https://www.cdg60.com/connexions-la-lettre-dactualites-de-decembre-du-cdg60-est-disponible/",
+        "pubDate": "Thu, 17 Dec 2026 09:36:53 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "LE REGLEMENT DES MISSIONS ET LA GRILLE TARIFAIRE 2027 SONT EN LIGNE !",
+        "link": "https://www.cdg60.com/le-reglement-des-missions-et-la-grille-tarifaire-2026-sont-en-ligne-2/",
+        "pubDate": "Thu, 17 Dec 2026 09:28:28 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "FETES DE FIN D’ANNÉE – FERMETURES DU CDG",
+        "link": "https://www.cdg60.com/fetes-de-fin-dannee-fermetures-du-cdg/",
+        "pubDate": "Wed, 16 Dec 2026 10:15:42 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "MEDECINE PREVENTIVE : UNE NOUVELLE ORGANISATION AU 1ER JANVIER 2027",
+        "link": "https://www.cdg60.com/medecine-preventive-une-nouvelle-organisation-au-1er-janvier-2027/",
+        "pubDate": "Wed, 16 Dec 2026 10:07:36 GMT",
+        "source": "RSS"
+      },
       {
         "title": "ÉLECTIONS PROFESSIONNELLES 2026 – LES RESULTATS DES CINQ SCRUTINS SONT EN LIGNE",
         "link": "https://www.cdg60.com/elections-professionnelles-2026-les-resultats-des-cinq-scrutins-sont-en-ligne/",
@@ -3044,30 +3067,6 @@
         "link": "https://www.cdg60.com/le-cst-du-3-decembre-est-reporte-au-mardi-8-decembre/",
         "pubDate": "Thu, 03 Dec 2026 15:45:30 GMT",
         "source": "RSS"
-      },
-      {
-        "title": "LE CALENDRIER 2027 DU CDG60 EST DISPONIBLE",
-        "link": "https://www.cdg60.com/le-calendrier-2027-du-cdg60-est-disponible/",
-        "pubDate": "Wed, 02 Dec 2026 15:02:16 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "IMMERSION PROFESSIONNELLE : DEUX COLLEGUES DU CDG60 PRESENTENT LA DEMARCHE A LA MNT",
-        "link": "https://www.cdg60.com/immersion-professionnelle-deux-collegues-du-cdg60-presentent-la-demarche-a-la-mnt/",
-        "pubDate": "Wed, 02 Dec 2026 14:55:49 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "FLASH RH – RSU 2025 : DERNIERE LIGNE DROITE POUR VOTRE SAISIE !",
-        "link": "https://www.cdg60.com/flash-rh-rsu-2025-derniere-ligne-droite-pour-votre-saisie/",
-        "pubDate": "Wed, 02 Dec 2026 14:48:45 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "REVALORISATION DU SMIC AU 1ER DECEMBRE 2026 : QUELLES CONSEQUENCES POUR LA PAIE DES AGENTS TERRITORIAUX ?",
-        "link": "https://www.cdg60.com/revalorisation-du-smic-au-1er-decembre-2026-quelles-consequences-pour-la-paie-des-agents-territoriaux/",
-        "pubDate": "Wed, 02 Dec 2026 14:41:41 GMT",
-        "source": "RSS"
       }
     ]
   },
@@ -3078,27 +3077,27 @@
     "news": [
       {
         "title": "Événements / réunions",
-        "link": "https://www.cdg61.fr/centre_de_gestion_evenements-reunions_reunions-de-territoires-le-service-carriere-a-votre-rencontre.phtml",
+        "link": "https://www.cdg61.fr/centre_de_gestion_evenements-reunions_formations-relyens-cdg-61-session-2027.phtml",
         "source": "HTML"
       },
       {
-        "title": "Le 11/12/2026 Résultats des élections professionnelles 2026",
-        "link": "https://www.cdg61.fr/centre_de_gestion_actualites_resultats-des-elections-professionnelles-2026.phtml",
+        "title": "Le 18/12/2026 La liste des avancements d'échelon 2027 des agents consultable sur l'application AGIRHE",
+        "link": "https://www.cdg61.fr/centre_de_gestion_actualites_la-liste-des-avancements-d-echelon-2027-des-agents-consultable-sur-l-application-agirhe.phtml",
         "source": "HTML"
       },
       {
-        "title": "Le 11/12/2026 Ouverture des inscriptions : formation « Secrétaire général de mairie » - session 2027",
-        "link": "https://www.cdg61.fr/centre_de_gestion_actualites_ouverture-des-inscriptions-formation-secretaire-general-de-mairie-session-2027.phtml",
+        "title": "Le 18/12/2026 Résultat d'admission EP de rédacteur territorial principal de 2ème classe, session 2026",
+        "link": "https://www.cdg61.fr/centre_de_gestion_actualites_resultat-d-admission-ep-de-redacteur-territorial-principal-de-2eme-classe-session-2026.phtml",
         "source": "HTML"
       },
       {
-        "title": "Le 09/12/2026 La laïcité dans les collectivités : entre neutralité des agents et liberté des usagers, où se situe exactement le curseur ?",
-        "link": "https://www.cdg61.fr/centre_de_gestion_actualites_la-laicite-dans-les-collectivites-entre-neutralite-des-agents-et-liberte-des-usagers-ou-se-situe-exactement-le-curseur.phtml",
+        "title": "Le 18/12/2026 Formations RELYENS-CNP et le CDG 61",
+        "link": "https://www.cdg61.fr/centre_de_gestion_actualites_formations-relyens-cnp-et-le-cdg-61.phtml",
         "source": "HTML"
       },
       {
-        "title": "Le 04/12/2026 REUNIONS DE TERRITOIRES - Le service carrière à la rencontre des collectivités",
-        "link": "https://www.cdg61.fr/centre_de_gestion_actualites_reunions-de-territoires-le-service-carriere-a-la-rencontre-des-collectivites.phtml",
+        "title": "Le 15/12/2026 Fermetures exceptionnelles du CDG",
+        "link": "https://www.cdg61.fr/centre_de_gestion_actualites_fermetures-exceptionnelles-du-cdg.phtml",
         "source": "HTML"
       },
       {
@@ -3124,43 +3123,43 @@
     "officialUrl": "http://www.cdg62.fr",
     "news": [
       {
-        "title": "En savoir plus sur les ateliers RSU",
-        "link": "https://www.cdg62.fr/toutes-les-actualites/1174-completez-votre-rsu-en-une-demi-journee-grace-aux-ateliers-du-cdg62",
+        "title": "Voir les résultats",
+        "link": "https://www.cdg62.fr/toutes-les-actualites/1224-elections-professionnelles-2026-resultats-des-scrutins-des-collectivites-et-etablissements-publics-affilies-au-cdg62",
         "source": "HTML"
       },
       {
         "title": "Comité Social Territorial",
-        "link": "https://www.cdg62.fr/calendrier-mensuel/detailevenement/754/-/comite-social-territorial",
-        "source": "HTML"
-      },
-      {
-        "title": "Inauguration du CdG62",
-        "link": "https://www.cdg62.fr/calendrier-mensuel/detailevenement/831/-/inauguration-du-cdg62",
-        "source": "HTML"
-      },
-      {
-        "title": "Conseil médical en formation plénière - Collectivités affiliées",
-        "link": "https://www.cdg62.fr/calendrier-mensuel/detailevenement/786/-/conseil-medical-en-formation-pleniere-collectivites-affiliees",
+        "link": "https://www.cdg62.fr/calendrier-mensuel/detailevenement/845/-/comite-social-territorial",
         "source": "HTML"
       },
       {
         "title": "Commission Administrative Paritaire",
-        "link": "https://www.cdg62.fr/calendrier-mensuel/detailevenement/759/-/commission-administrative-paritaire",
+        "link": "https://www.cdg62.fr/calendrier-mensuel/detailevenement/841/-/commission-administrative-paritaire",
         "source": "HTML"
       },
       {
         "title": "Commission Consultative Paritaire",
-        "link": "https://www.cdg62.fr/calendrier-mensuel/detailevenement/763/-/commission-consultative-paritaire",
+        "link": "https://www.cdg62.fr/calendrier-mensuel/detailevenement/837/-/commission-consultative-paritaire",
         "source": "HTML"
       },
       {
-        "title": "Inauguration du CdG62 : Dernière ligne droite, inscrivez-vous !",
-        "link": "https://www.cdg62.fr/toutes-les-actualites/1191-inauguration-du-cdg62-derniere-ligne-droite-inscrivez-vous",
+        "title": "Comité Social Territorial",
+        "link": "https://www.cdg62.fr/calendrier-mensuel/detailevenement/846/-/comite-social-territorial",
         "source": "HTML"
       },
       {
-        "title": "La facturation électronique obligatoire pour les collectivités locales à compter du 1er septembre",
-        "link": "https://www.cdg62.fr/toutes-les-actualites/1190-la-facturation-electronique-obligatoire-pour-les-collectivites-locales-a-compter-du-1er-septembre",
+        "title": "Comité Social Territorial",
+        "link": "https://www.cdg62.fr/calendrier-mensuel/detailevenement/847/-/comite-social-territorial",
+        "source": "HTML"
+      },
+      {
+        "title": "Deuxième promotion du Diplôme Universitaire Secrétaire Général(e) de Mairie : Démarrage fin janvier, il reste des places !",
+        "link": "https://www.cdg62.fr/toutes-les-actualites/1225-deuxieme-promotion-du-diplome-universitaire-secretaire-general-e-de-mairie-demarrage-fin-janvier-il-reste-des-places",
+        "source": "HTML"
+      },
+      {
+        "title": "Les journées de la laïcité au CdG62",
+        "link": "https://www.cdg62.fr/toutes-les-actualites/1222-les-journees-de-la-laicite-au-cdg62",
         "source": "HTML"
       }
     ]
@@ -3208,6 +3207,27 @@
     "officialUrl": "http://www.cdg-64.fr",
     "news": [
       {
+        "title": "Autorisations spéciales d’absence – Parution d’un guide élaboré par la DGAFP",
+        "link": "http://www.cdg-64.fr/accueil/actualites/news/detail/News/autorisations-speciales-dabsence-parution-dun-guide-elabore-par-la-dgafp/",
+        "pubDate": "Fri, 18 Dec 2026 10:42:48 GMT",
+        "description": "La DGAFP vient de publier un guide détaillé relatif aux autorisations spéciales d’absence dans la fonction publique.",
+        "source": "RSS"
+      },
+      {
+        "title": "Publication de la synthèse nationale des indicateurs RH",
+        "link": "http://www.cdg-64.fr/accueil/actualites/news/detail/News/publication-de-la-synthese-nationale-des-indicateurs-rh/",
+        "pubDate": "Tue, 15 Dec 2026 23:00:00 GMT",
+        "description": "Ce document de référence permet aux collectivités d'être outillées en indicateurs de suivi et de pilotage des ressources humaines.",
+        "source": "RSS"
+      },
+      {
+        "title": "Fermeture du standard téléphonique",
+        "link": "http://www.cdg-64.fr/accueil/actualites/news/detail/News/fermeture-du-standard-telephonique/",
+        "pubDate": "Mon, 14 Dec 2026 07:30:00 GMT",
+        "description": "Fermeture exceptionnelle du standard téléphonique de la DSCT le 14 décembre 2026",
+        "source": "RSS"
+      },
+      {
         "title": "Elections professionnelles 2026 – découvrez les résultats !",
         "link": "http://www.cdg-64.fr/accueil/actualites/news/detail/News/elections-professionnelles-2026-decouvrez-les-resultats/",
         "pubDate": "Fri, 11 Dec 2026 14:48:37 GMT",
@@ -3240,27 +3260,6 @@
         "link": "http://www.cdg-64.fr/accueil/actualites/news/detail/News/dossier-individuel-evolution-de-la-nomenclature-des-documents-figurant-au-dossier-individuel-gere-1/",
         "pubDate": "Mon, 30 Nov 2026 09:04:55 GMT",
         "description": "Un arrêté du 28 octobre 2026 vient modifier la nomenclature des documents figurant au dossier individuel de l’agent géré sur support électronique.",
-        "source": "RSS"
-      },
-      {
-        "title": "LE MAG RH – Novembre 2026",
-        "link": "http://www.cdg-64.fr/accueil/actualites/news/detail/News/le-mag-rh-novembre-2026/",
-        "pubDate": "Mon, 30 Nov 2026 08:03:40 GMT",
-        "description": "MAG RH Novembre 2026. Focus consacré à l’indemnité compensatrice de la hausse de la CSG.",
-        "source": "RSS"
-      },
-      {
-        "title": "Rémunération : Augmentation du SMIC au 1er décembre 2026 et versement de l’indemnité différentielle",
-        "link": "http://www.cdg-64.fr/accueil/actualites/news/detail/News/remuneration-augmentation-du-smic-au-1er-decembre-2026-et-versement-de-lindemnite-differentielle/",
-        "pubDate": "Fri, 27 Nov 2026 13:06:27 GMT",
-        "description": "Un décret du 25 novembre 2026 revalorise le montant du salaire minimum de croissance au 1er décembre 2026",
-        "source": "RSS"
-      },
-      {
-        "title": "Entretien professionnel annuel : mise à jour des modèles de fiches d’entretien professionnel",
-        "link": "http://www.cdg-64.fr/accueil/actualites/news/detail/News/entretien-professionnel-annuel-mise-a-jour-des-modeles-de-fiches-dentretien-professionnel/",
-        "pubDate": "Fri, 20 Nov 2026 13:52:05 GMT",
-        "description": "Les modèles de compte rendu d’entretien professionnel ont été mis à jour pour tenir compte des évolutions réglementaires",
         "source": "RSS"
       }
     ]
@@ -3318,9 +3317,27 @@
     "officialUrl": "http://www.cdg66.fr",
     "news": [
       {
+        "title": "Élections professionnelles : découvrez les résultats des scrutins au CDG66",
+        "link": "https://cdg66.fr/elections-professionnelles-decouvrez-les-resultats-des-scrutins-au-cdg66/",
+        "pubDate": "Wed, 16 Dec 2026 09:37:33 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "Rédacteur principal de 2ème Classe (Avancement de grade)",
+        "link": "https://cdg66.fr/redacteur-principal-de-2eme-classe-avancement-de-grade/",
+        "pubDate": "Wed, 16 Dec 2026 09:06:24 GMT",
+        "source": "RSS"
+      },
+      {
         "title": "Webinaire RGPD : un rendez-vous dédié aux référents des collectivités territoriales le 15 décembre",
         "link": "https://cdg66.fr/webinaire-rgpd-un-rendez-vous-dedie-aux-referents-des-collectivites-territoriales-le-15-decembre/",
         "pubDate": "Fri, 11 Dec 2026 08:56:17 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "Journée de la Laïcité : une matinée de sensibilisation pour les agents territoriaux le 17 décembre 2026",
+        "link": "https://cdg66.fr/journee-de-la-laicite-une-matinee-de-sensibilisation-pour-les-agents-territoriaux-le-17-decembre-2026/",
+        "pubDate": "Thu, 10 Dec 2026 11:19:48 GMT",
         "source": "RSS"
       },
       {
@@ -3346,24 +3363,6 @@
         "link": "https://cdg66.fr/le-cdg66-et-la-cpam66-accompagnent-les-collectivites-dans-la-nouvelle-procedure-de-signalement-des-arrets-de-travail/",
         "pubDate": "Mon, 30 Nov 2026 09:57:28 GMT",
         "source": "RSS"
-      },
-      {
-        "title": "Forum des Métiers Publics et de la Mobilité : rendez-vous le 3 décembre 2026 !",
-        "link": "https://cdg66.fr/forum-des-metiers-publics-et-de-la-mobilite-rendez-vous-le-3-decembre-2026/",
-        "pubDate": "Mon, 23 Nov 2026 09:23:32 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Découvrir, échanger, partager : le CDG66 mobilisé pour le DuoDay 2026",
-        "link": "https://cdg66.fr/decouvrir-echanger-partager-le-cdg66-mobilise-pour-le-duoday-2026/",
-        "pubDate": "Fri, 20 Nov 2026 09:20:56 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Technicien principal de 2ème Classe",
-        "link": "https://cdg66.fr/technicien-principal-de-2eme-classe-2/",
-        "pubDate": "Thu, 19 Nov 2026 13:31:19 GMT",
-        "source": "RSS"
       }
     ]
   },
@@ -3372,6 +3371,13 @@
     "dept": "67",
     "officialUrl": "http://www.cdg67.fr",
     "news": [
+      {
+        "title": "Élections professionnelles 2026 : découvrez les résultats des scrutins",
+        "link": "https://www.cdg67.fr/actualites/elections-professionnelles-2026-decouvrez-les-resultats-des-scrutins/",
+        "pubDate": "Thu, 17 Dec 2026 09:50:14 GMT",
+        "description": "Du 3 au 10 décembre 2026, les agents territoriaux étaient appelés à élire, par voie électronique, leurs représentants du personnel […] L’article Élections professionnelles 2026 : découvrez les résultats des scrutins est apparu en premier sur CDG 67 . ]]>",
+        "source": "RSS"
+      },
       {
         "title": "Le Centre de Gestion du Bas-Rhin est désormais sur Linkedin !",
         "link": "https://www.cdg67.fr/actualites/le-centre-de-gestion-du-bas-rhin-est-desormais-sur-linkedin/",
@@ -3420,13 +3426,6 @@
         "pubDate": "Mon, 15 Jun 2026 09:55:35 GMT",
         "description": "La campagne RSU 2026 portant sur la collecte des données 2025 est ouverte du 5 mai 2026 jusqu’au 1er octobre. Vous avez reçu par voie postale votre nouveau code d’accès pour vous connecter sur l’application dédiée de Données Sociales. L’article Campagne RSU 2026 est apparu en premier sur CDG 67 . ]]",
         "source": "RSS"
-      },
-      {
-        "title": "Gestion des absences, des conflits, des archives… Consultez nos dix vidéos pratiques",
-        "link": "https://www.cdg67.fr/actualites/gestion-des-absences-des-conflits-des-archives-consultez-nous-dix-videos-pratiques/",
-        "pubDate": "Fri, 24 Apr 2026 08:02:26 GMT",
-        "description": "Afin de mieux connaître notre offre de services, nous vous proposons un nouvel outil pratique : dix vidéos courtes, conçues pour répondre à des questions concrètes que se posent les employeurs territoriaux L’article Gestion des absences, des conflits, des archives… Consultez nos dix vidéos pratiques",
-        "source": "RSS"
       }
     ]
   },
@@ -3435,6 +3434,13 @@
     "dept": "68",
     "officialUrl": "http://www.cdg68.fr",
     "news": [
+      {
+        "title": "Autorisations Spéciales d’Absence (ASA) – évolution statutaire au 1er janvier 2027",
+        "link": "https://www.cdg68.fr/blog/2026/12/18/autorisations-speciales-dabsence-asa-evolution-statutaire-au-1er-janvier-2027/",
+        "pubDate": "Fri, 18 Dec 2026 13:41:12 GMT",
+        "description": "Un guide DGAFP a été publié le 17 décembre 2026 et a pour objectif de clarifier le régime des Autorisations Spéciales d’Absence (ASA) dans la Fonction Publique, en décrivant les modalités générales d’octroi de l’ensemble des ASA dont peuvent bénéficier les agents publics, quel qu’en soit le motif. A",
+        "source": "RSS"
+      },
       {
         "title": "Elections professionnelles – Publication des résultats",
         "link": "https://www.cdg68.fr/blog/2026/12/11/elections-professionnelles-publication-des-resultats/",
@@ -3482,13 +3488,6 @@
         "link": "https://www.cdg68.fr/blog/2026/10/30/elections-professionnelles-2026-publicite-des-candidatures/",
         "pubDate": "Fri, 30 Oct 2026 15:05:36 GMT",
         "description": "Dans le cadre de l’organisation des élections professionnelles, dont le scrutin aura lieu jeudi 10 décembre 2026, il appartient à chaque collectivité de procéder à la publicité des candidatures des syndicats. Vous trouverez l’ensemble des listes de candidats dans l’onglet « Affichage légal ». L’arti",
-        "source": "RSS"
-      },
-      {
-        "title": "Elections professionnelles 2026 – Listes électorales",
-        "link": "https://www.cdg68.fr/blog/2026/10/02/elections-professionnelles-2026-listes-electorales/",
-        "pubDate": "Fri, 02 Oct 2026 14:19:15 GMT",
-        "description": "Les listes électorales de chacune des 5 instances de représentation professionnelle de la fonction publique territoriale (Commission Administrative Paritaire (CAP) catégorie A, CAP catégorie B, CAP catégorie C, Comité Social Territorial relevant du CDG 68 et Commission Consultative Paritaire) sont p",
         "source": "RSS"
       }
     ]
@@ -3658,23 +3657,18 @@
         "source": "HTML"
       },
       {
+        "title": "Un calendrier de l'avent pour mieux préparer l'avant !",
+        "link": "https://www.cdg72.fr/centre_de_gestion_actualites_en-prevention-tout-se-joue-avant-alors-ouvrons-l-avent.phtml",
+        "source": "HTML"
+      },
+      {
         "title": "Publicité du Rapport Social Unique 2025",
         "link": "https://www.cdg72.fr/centre_de_gestion_actualites_publicite-du-rapport-social-unique-2025.phtml",
         "source": "HTML"
       },
       {
-        "title": "Un PAPRIPACT simplifié pour une prévention plus concrète.",
-        "link": "https://www.cdg72.fr/centre_de_gestion_actualites_un-papripact-simplifie-pour-une-prevention-plus-concrete.phtml",
-        "source": "HTML"
-      },
-      {
-        "title": "CNFPT webinaires préparations concours et projet professionnel",
-        "link": "https://www.cdg72.fr/centre_de_gestion_actualites_cnfpt-webinaires-preparations-concours-et-projet-professionnel.phtml",
-        "source": "HTML"
-      },
-      {
-        "title": "Facilitez la gestion de vos recrutements avec Emploi-territorial",
-        "link": "https://www.cdg72.fr/centre_de_gestion_actualites_facilitez-la-gestion-de-vos-recrutements-avec-emploi-territorial.phtml",
+        "title": "Revalorisation du SMIC au 1er décembre et indemnité différentielle",
+        "link": "https://www.cdg72.fr/centre_de_gestion_actualites_revalorisation-du-smic-au-1er-decembre-et-indemnite-differentielle.phtml",
         "source": "HTML"
       },
       {
@@ -3683,8 +3677,13 @@
         "source": "HTML"
       },
       {
-        "title": "Revalorisation du SMIC au 1er décembre et indemnité différentielle",
-        "link": "https://www.cdg72.fr/centre_de_gestion_actualites_revalorisation-du-smic-au-1er-decembre-et-indemnite-differentielle.phtml",
+        "title": "Un PAPRIPACT simplifié pour une prévention plus concrète.",
+        "link": "https://www.cdg72.fr/centre_de_gestion_actualites_un-papripact-simplifie-pour-une-prevention-plus-concrete.phtml",
+        "source": "HTML"
+      },
+      {
+        "title": "Facilitez la gestion de vos recrutements avec Emploi-territorial",
+        "link": "https://www.cdg72.fr/centre_de_gestion_actualites_facilitez-la-gestion-de-vos-recrutements-avec-emploi-territorial.phtml",
         "source": "HTML"
       }
     ]
@@ -3770,8 +3769,18 @@
         "source": "HTML"
       },
       {
+        "title": "Avancement de grade : campagne 2027",
+        "link": "https://www.cdg76.fr/actualites/avancement-de-grade-campagne-2027/",
+        "source": "HTML"
+      },
+      {
         "title": "Résultats des élections professionnelles 2026",
         "link": "https://www.cdg76.fr/actualites/resultats-des-elections-professionnelles-2026/",
+        "source": "HTML"
+      },
+      {
+        "title": "Journée de la laïcité : des supports à votre disposition",
+        "link": "https://www.cdg76.fr/actualites/journee-de-la-laicite-des-supports-a-votre-disposition/",
         "source": "HTML"
       },
       {
@@ -3782,16 +3791,6 @@
       {
         "title": "Offre de formation (du 15 mars au 25 juin 2027)",
         "link": "https://www.cdg76.fr/actualites/offre-de-formation-du-15-mars-au-25-juin-2027/",
-        "source": "HTML"
-      },
-      {
-        "title": "Journée de la laïcité : des supports à votre disposition",
-        "link": "https://www.cdg76.fr/actualites/journee-de-la-laicite-des-supports-a-votre-disposition/",
-        "source": "HTML"
-      },
-      {
-        "title": "Relèvement du smic au 1er décembre 2026",
-        "link": "https://www.cdg76.fr/actualites/relevement-du-smic-au-1er-decembre-2026/",
         "source": "HTML"
       }
     ]
@@ -3971,6 +3970,12 @@
     "officialUrl": "http://www.cdg80.fr",
     "news": [
       {
+        "title": "FLASH INFO – SERVICE MISSIONS TEMPORAIRES",
+        "link": "https://cdg80.fr/flash-info-service-missions-temporaires/",
+        "pubDate": "Fri, 18 Dec 2026 13:29:07 GMT",
+        "source": "RSS"
+      },
+      {
         "title": "PROCES-VERBAUX DES RESULTATS DES ELECTIONS PROFESSIONNELLES 2026",
         "link": "https://cdg80.fr/proces-verbaux-des-resultats-des-elections-professionnelles-2026/",
         "pubDate": "Fri, 11 Dec 2026 10:20:16 GMT",
@@ -4011,12 +4016,6 @@
         "link": "https://cdg80.fr/clubs-sgm-et-dgs-a-lapradis-amiens-retrouvez-les-documents/",
         "pubDate": "Tue, 13 Oct 2026 09:48:07 GMT",
         "source": "RSS"
-      },
-      {
-        "title": "RESULTATS DE PROMOTION INTERNE 2026",
-        "link": "https://cdg80.fr/resultats-de-promotion-interne-2026/",
-        "pubDate": "Thu, 01 Oct 2026 15:38:49 GMT",
-        "source": "RSS"
       }
     ]
   },
@@ -4026,31 +4025,31 @@
     "officialUrl": "http://www.cdg81.fr",
     "news": [
       {
+        "title": "Recensement des besoins des concours et examens 2028",
+        "link": "https://cdg81.fr/recensement-des-besoins-des-concours-et-examens-2028/",
+        "pubDate": "Thu, 17 Dec 2026 10:08:20 GMT",
+        "description": "Recensement des besoins pour les concours et examens professionnels de l'année 2028 Afin de planifier la programmation pour l’année 2028 des concours et examens professionnels dont le CDG81 a la compétence, le service concours vous invite à répondre à l’état de recensement des besoins 2028. Depuis 2",
+        "source": "RSS"
+      },
+      {
+        "title": "RDV Statut les 14 et 21 janvier",
+        "link": "https://cdg81.fr/rdv-statut-le-12-mars-retraite-et-focus-sur-la-categorie-active/",
+        "pubDate": "Wed, 16 Dec 2026 08:00:17 GMT",
+        "description": "Tout savoir sur le dispositif de retraite progressive le 16 et le volet santé de la protection sociale complémentaire le 18 septembre : inscrivez-vous ! L’article RDV Statut les 14 et 21 janvier est apparu en premier sur Centre de gestion du Tarn . ]]>",
+        "source": "RSS"
+      },
+      {
+        "title": "Calendrier RH de l’avent jour 18",
+        "link": "https://cdg81.fr/calendrier-rh-de-lavent-jour-5/",
+        "pubDate": "Wed, 16 Dec 2026 07:13:21 GMT",
+        "description": "Pendant tout le mois de décembre, le CDG vous partage son calendrier RH de l'avent ! Un jour, une thématique, une question, un éclairage sur les RH dans la Fonction Publique Territoriale, en lien avec les missions du Centre de gestion. 🎁 Jour 18 : le cumul d'activités Retrouvez également notre cale",
+        "source": "RSS"
+      },
+      {
         "title": "Élections professionnelles 2026 – 📢 : les résultats sont disponibles !",
         "link": "https://cdg81.fr/elections-professionnelles-2026-%f0%9f%93%a2-les-resultats-sont-disponibles/",
         "pubDate": "Fri, 11 Dec 2026 18:03:42 GMT",
         "description": "Les élections professionnelles de la fonction publique territoriale se sont achevées le 10 décembre 2026. Pour la première fois, le CDG81 a organisé les scrutins par voie électronique, du 3 au 10 décembre 2026, afin de renouveler les représentants du personnel au sein des instances paritaires pour l",
-        "source": "RSS"
-      },
-      {
-        "title": "Webinaire laïcité le 17 décembre",
-        "link": "https://cdg81.fr/webinaire-laicite-le-17-decembre/",
-        "pubDate": "Thu, 10 Dec 2026 11:02:58 GMT",
-        "description": "Journée de la laïcité le 17 décembre 2026 L’Association des Référents Déontologues Territoriaux (ARDT) propose, dans le cadre de la Journée de la laïcité, une séance de formation à tous les agents de la Fonction Publique Territoriale, le jeudi 17 décembre 2026, de 9h à 11h, en visioconférence. Des r",
-        "source": "RSS"
-      },
-      {
-        "title": "Calendrier RH de l’avent jour 13",
-        "link": "https://cdg81.fr/calendrier-rh-de-lavent-jour-5/",
-        "pubDate": "Sat, 05 Dec 2026 07:13:21 GMT",
-        "description": "Pendant tout le mois de décembre, le CDG vous partage son calendrier RH de l'avent ! Un jour, une thématique, une question, un éclairage sur les RH dans la Fonction Publique Territoriale, en lien avec les missions du Centre de gestion. 🎁 Jour 13 : les archives. Retrouvez également notre calendrier ",
-        "source": "RSS"
-      },
-      {
-        "title": "Enquête de recueil des besoins : merci d’avoir participé !",
-        "link": "https://cdg81.fr/enquete-de-recueil-des-besoins-merci-davoir-participe/",
-        "pubDate": "Wed, 02 Dec 2026 11:30:36 GMT",
-        "description": "Dans le cadre de la préparation de ses orientations stratégiques de mandat 2026-2032, le Centre de gestion du Tarn a lancé une enquête pour recueillir les besoins et attentes des collectivités et établissements publics tarnais sur les services que nous proposons aujourd’hui et sur les accompagnement",
         "source": "RSS"
       },
       {
@@ -4141,6 +4140,21 @@
         "source": "HTML"
       },
       {
+        "title": "Blandine Monier élue présidente du Centre de… Le 27 novembre 2026, le conseil d'administration du Centre de Gestion de la Fonction Publique… En savoir plus",
+        "link": "https://cdg83.fr/le-cdg/actualites/detail/blandine-monier-elue-presidente-du-centre-de-gestion-du-var-1",
+        "source": "HTML"
+      },
+      {
+        "title": "Concours territoriaux : nouvelles ouvertures et évolution de la répartition des postes Actualité , Concours et examens professionnels , Juridique Arrêté du 23 novembre 2026 portant ouverture de concours (un concours externe, un concours externe… En savoir plus",
+        "link": "https://cdg83.fr/le-cdg/actualites/detail/concours-territoriaux-nouvelles-ouvertures-et-evolution-de-la-repartition-des-postes",
+        "source": "HTML"
+      },
+      {
+        "title": "Instances paritaires et remplacement des sièges devenus vacants Actualité , Carrières, instances paritaires , Juridique Si les dispositions des articles L. 252-1 et L. 262-1 du code général de la fonction publique,… En savoir plus",
+        "link": "https://cdg83.fr/le-cdg/actualites/detail/instances-paritaires-et-remplacement-des-sieges-devenus-vacants",
+        "source": "HTML"
+      },
+      {
         "title": "Elections professionnelles 2026 : les résultats Actualité , Carrières, instances paritaires Vous trouverez les résultats des élections professionnelles 2026. En savoir plus",
         "link": "https://cdg83.fr/le-cdg/actualites/detail/elections-professionnelles-2026-les-resultats",
         "source": "HTML"
@@ -4151,11 +4165,6 @@
         "source": "HTML"
       },
       {
-        "title": "Concours territoriaux : nouvelles ouvertures et évolution de la répartition des postes Actualité , Concours et examens professionnels , Juridique Arrêté du 23 novembre 2026 portant ouverture de concours (un concours externe, un concours externe… En savoir plus",
-        "link": "https://cdg83.fr/le-cdg/actualites/detail/concours-territoriaux-nouvelles-ouvertures-et-evolution-de-la-repartition-des-postes",
-        "source": "HTML"
-      },
-      {
         "title": "Elections professionnelles : une plateforme de… Actualité , Carrières, instances paritaires Nous vous rappelons que dans le cadre des élections professionnelles 2026, la plateforme de vote… En savoir plus",
         "link": "https://cdg83.fr/le-cdg/actualites/detail/elections-professionnelles-une-plateforme-de-vote-electronique-accessible",
         "source": "HTML"
@@ -4163,16 +4172,6 @@
       {
         "title": "Le vote électronique, mode d’emploi Actualité , Carrières, instances paritaires Vous trouverez à l’aide du lien suivant toutes les informations concernant l’accès à la plateforme… En savoir plus",
         "link": "https://cdg83.fr/le-cdg/actualites/detail/le-vote-electronique-mode-demploi",
-        "source": "HTML"
-      },
-      {
-        "title": "Ouverture de l'examen professionnel pour l'accès au cadre d'emplois des ingénieurs en chef… Concours et examens professionnels , Juridique Arrêté du 10 novembre 2026 portant ouverture de l'examen professionnel pour l'accès au cadre… En savoir plus",
-        "link": "https://cdg83.fr/le-cdg/actualites/detail/ouverture-de-lexamen-professionnel-pour-lacces-au-cadre-demplois-des-ingenieurs-en-chef-territoriaux-session-2027",
-        "source": "HTML"
-      },
-      {
-        "title": "M. Robert Bénéventi assure la présidence par… Actualité À la suite de l’élection de M. Christian Simon au Sénat le 27 septembre dernier, la présidence du… En savoir plus",
-        "link": "https://cdg83.fr/le-cdg/actualites/detail/m-robert-beneventi-assure-la-presidence-par-interim-du-cdg-83",
         "source": "HTML"
       }
     ]
@@ -4185,6 +4184,21 @@
       {
         "title": "Contrat de droit public",
         "link": "https://www.cdg84.fr/ressources-humaines/les-contractuels/contrat-de-droit-public/",
+        "source": "HTML"
+      },
+      {
+        "title": "Journée de sensibilisation au handicap en milieu professionnel !",
+        "link": "https://www.cdg84.fr/actualites/journee-de-sensibilisation-au-handicap-en-milieu-professionnel/",
+        "source": "HTML"
+      },
+      {
+        "title": "Le CDG84 recrute son(sa) responsable finances, comptabilité et moyens généraux",
+        "link": "https://www.cdg84.fr/actualites/le-cdg84-recrute-sonsa-responsable-finances-comptabilite-et-moyens-generaux/",
+        "source": "HTML"
+      },
+      {
+        "title": "Examen d’animateurs : les oraux sont terminés, les résultats sont en ligne !",
+        "link": "https://www.cdg84.fr/actualites/examen-detaps-2026-les-oraux-sont-termines-rendez-vous-le-24-decembre-pour-les-resultats/",
         "source": "HTML"
       },
       {
@@ -4206,21 +4220,6 @@
         "title": "Modèle de règlement à votre disposition !",
         "link": "https://www.cdg84.fr/actualites/modele-de-reglement-a-votre-disposition/",
         "source": "HTML"
-      },
-      {
-        "title": "Une semaine engagée pour le service Handicap et maintien dans l’emploi du CDG 84",
-        "link": "https://www.cdg84.fr/actualites/une-semaine-engagee-pour-le-service-handicap-et-maintien-dans-lemploi-du-cdg-84/",
-        "source": "HTML"
-      },
-      {
-        "title": "Élections professionnelles 2026 : le vote est ouvert !",
-        "link": "https://www.cdg84.fr/actualites/elections-professionnelles-2026-le-vote-est-ouvert/",
-        "source": "HTML"
-      },
-      {
-        "title": "Elections professionnelles 2026 – CCP – Tirage au sort partiel",
-        "link": "https://www.cdg84.fr/actualites/elections-professionnelles-2026-ccp-tirage-au-sort-partiel/",
-        "source": "HTML"
       }
     ]
   },
@@ -4229,6 +4228,13 @@
     "dept": "85",
     "officialUrl": "http://www.maisondescommunes85.fr",
     "news": [
+      {
+        "title": "Horaires exceptionnels les 24 et 31 décembre",
+        "link": "https://www.maisondescommunes85.fr/actualites/horaires-exceptionnels-24-et-31-decembre",
+        "pubDate": "Sun, 20 Dec 2026 10:30:56 GMT",
+        "description": "<div class=\"paragraphs-items paragraphs-items-field-contenu paragraphs-items-field-contenu-full paragraphs-items-full\" class=\"paragraphs-items paragraphs-items-field-contenu paragraphs-items-field-contenu-full paragraphs-items-full\"> <div class=\"field field-name-field-contenu field-type-paragraphs f",
+        "source": "RSS"
+      },
       {
         "title": "Elections professionnelles 2026 : les résultats sont en ligne !",
         "link": "https://www.maisondescommunes85.fr/actualites/elections-professionnelles-2026-resultats-sont-ligne",
@@ -4275,13 +4281,6 @@
         "title": "Webinaire sur le RIFSEEP le 1er décembre 2026",
         "link": "https://www.maisondescommunes85.fr/actualites/webinaire-sur-rifseep-1er-decembre-2026",
         "pubDate": "Fri, 06 Nov 2026 13:09:41 GMT",
-        "description": "<div class=\"paragraphs-items paragraphs-items-field-contenu paragraphs-items-field-contenu-full paragraphs-items-full\" class=\"paragraphs-items paragraphs-items-field-contenu paragraphs-items-field-contenu-full paragraphs-items-full\"> <div class=\"field field-name-field-contenu field-type-paragraphs f",
-        "source": "RSS"
-      },
-      {
-        "title": "Elections professionnelles 2026 : les listes de candidats sont publiées",
-        "link": "https://www.maisondescommunes85.fr/actualites/elections-professionnelles-2026-listes-candidats-sont-publiees",
-        "pubDate": "Sat, 31 Oct 2026 12:15:58 GMT",
         "description": "<div class=\"paragraphs-items paragraphs-items-field-contenu paragraphs-items-field-contenu-full paragraphs-items-full\" class=\"paragraphs-items paragraphs-items-field-contenu paragraphs-items-field-contenu-full paragraphs-items-full\"> <div class=\"field field-name-field-contenu field-type-paragraphs f",
         "source": "RSS"
       }
@@ -4387,6 +4386,24 @@
     "officialUrl": "https://88.cdgplus.fr/",
     "news": [
       {
+        "title": "Replay et supports visio 1h pour tout savoir du 15 décembre 2026",
+        "link": "https://88.cdgplus.fr/replay-et-supports-visio-1h-pour-tout-savoir-du-15-decembre-2026/",
+        "pubDate": "Tue, 15 Dec 2026 14:56:41 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "SMIC et indémnité différentielle au 1er décembre 2026",
+        "link": "https://88.cdgplus.fr/smic-et-indemnite-differentielle-au-1er-decembre-2026/",
+        "pubDate": "Tue, 15 Dec 2026 10:31:24 GMT",
+        "source": "RSS"
+      },
+      {
+        "title": "Chaussures de sécurité : 82% des modèles contrôlés non conformes",
+        "link": "https://88.cdgplus.fr/chaussures-de-securite-82-des-modeles-controles-non-conformes/",
+        "pubDate": "Mon, 14 Dec 2026 15:23:51 GMT",
+        "source": "RSS"
+      },
+      {
         "title": "Résultats élections professionnelles",
         "link": "https://88.cdgplus.fr/resultats-elections-professionnelles/",
         "pubDate": "Fri, 11 Dec 2026 08:43:05 GMT",
@@ -4415,24 +4432,6 @@
         "link": "https://88.cdgplus.fr/representants-du-personnel-une-formation-obligatoire-en-sante-securite-et-conditions-de-travail-en-2027/",
         "pubDate": "Wed, 02 Dec 2026 08:00:44 GMT",
         "source": "RSS"
-      },
-      {
-        "title": "Election professionnelles – avis de tirage au sort",
-        "link": "https://88.cdgplus.fr/election-professionnelles-avis-de-tirage-au-sort/",
-        "pubDate": "Tue, 01 Dec 2026 09:58:04 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Élections professionnelles 2026 : dernière ligne droite !",
-        "link": "https://88.cdgplus.fr/elections-professionnelles-2026-derniere-ligne-droite/",
-        "pubDate": "Tue, 01 Dec 2026 08:00:23 GMT",
-        "source": "RSS"
-      },
-      {
-        "title": "Votre avis nous intéresse !",
-        "link": "https://88.cdgplus.fr/votre-avis-nous-interesse/",
-        "pubDate": "Tue, 01 Dec 2026 07:35:50 GMT",
-        "source": "RSS"
       }
     ]
   },
@@ -4447,18 +4446,23 @@
         "source": "HTML"
       },
       {
-        "title": "03 déc. CST/F3SCT DU 03/12/2026 Date limite de réception des dossiers 09/11/2026",
-        "link": "https://www.cdg89.fr/evenements/cst-f3sct-du-03-12-2026",
+        "title": "08 janv. Conseil médical formation restreinte Date limite de réception des dossiers 18/12/2026",
+        "link": "https://www.cdg89.fr/evenements/conseil-medical-formation-restreinte-7",
         "source": "HTML"
       },
       {
-        "title": "03 déc. \"Explore ton avenir ! Rencontres et opportunités de formation\"",
-        "link": "https://www.cdg89.fr/evenements/explore-ton-avenir-rencontres-et-opportunites-de-formation",
+        "title": "19 janv. Conseil médical formation plénière Date limite de réception des dossiers 29/12/2026",
+        "link": "https://www.cdg89.fr/evenements/conseil-medical-formation-pleniere-8",
         "source": "HTML"
       },
       {
-        "title": "04 déc. Conseil médical formation restreinte et plénière Date limite de réception des dossiers : 13/11/2026",
-        "link": "https://www.cdg89.fr/evenements/conseil-medical-formation-restreinte-8",
+        "title": "05 févr. Conseil médical formation restreinte Date limite de réception des dossiers 15/01/2027",
+        "link": "https://www.cdg89.fr/evenements/conseil-medical-formation-restreinte-16",
+        "source": "HTML"
+      },
+      {
+        "title": "09 févr. Conseil médical formation plénière Date limite de réception des dossiers 19/01/2027",
+        "link": "https://www.cdg89.fr/evenements/conseil-medical-formation-pleniere-16",
         "source": "HTML"
       },
       {
@@ -4467,18 +4471,13 @@
         "source": "HTML"
       },
       {
-        "title": "26 nov. Les Nuits de l’Orientation",
-        "link": "https://www.cdg89.fr/evenements/forum-itinerant-de-lorientation-professionnelle-2025-a-ancy-le-franc",
+        "title": "03 déc. CST/F3SCT DU 03/12/2026 Date limite de réception des dossiers 09/11/2026",
+        "link": "https://www.cdg89.fr/evenements/cst-f3sct-du-03-12-2026",
         "source": "HTML"
       },
       {
-        "title": "17 nov. Conseil médical formation plénière Date limite de réception des dossiers : 27/10/2026",
-        "link": "https://www.cdg89.fr/evenements/conseil-medical-formation-pleniere-7",
-        "source": "HTML"
-      },
-      {
-        "title": "19 nov. CST/F3SCT DU 19/11/2026 Date limite de réception des dossiers 22/10/2026",
-        "link": "https://www.cdg89.fr/evenements/cst-f3sct-du-12-11-2026",
+        "title": "03 déc. \"Explore ton avenir ! Rencontres et opportunités de formation\"",
+        "link": "https://www.cdg89.fr/evenements/explore-ton-avenir-rencontres-et-opportunites-de-formation",
         "source": "HTML"
       }
     ]

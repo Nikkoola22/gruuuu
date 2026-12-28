@@ -28,8 +28,16 @@ jobs:
 
       - name: Indexation des sites CDG / CIG
         run: node scripts/scrape-cdg-news.mjs
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
-      - name: Commit des données si évolution
+      - name: Installer Trafilatura
+        run: python -m pip install --quiet "trafilatura>=2.0.0"
+
+      - name: Enrichissement des actualités CDG (Trafilatura)
+        run: python scripts/enrich_cdg_news_trafilatura.py --workers=10      - name: Commit des données si évolution
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

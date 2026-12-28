@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-14T07:15:31.618Z",
+  "generatedAt": "2026-12-28T21:29:10.307Z",
   "model": "sonar",
   "generationEnabled": false,
   "sources": {
-    "sommairePath": "/Users/nikkoola/Downloads/gruuuprimes-main/src/data/sommaireUnifie.ts",
-    "bipIndexPath": "/Users/nikkoola/Downloads/gruuuprimes-main/src/data/bip-index.ts"
+    "sommairePath": "/Users/nikkoolagarnier/Downloads/gruuuu/src/data/sommaireUnifie.ts",
+    "bipIndexPath": "/Users/nikkoolagarnier/Downloads/gruuuu/src/data/bip-index.ts"
   },
   "parsed": {
-    "sommaireEntries": 71,
+    "sommaireEntries": 74,
     "bipEntries": 0
   },
   "summary": {
@@ -56,20 +56,20 @@
           "score": 37
         },
         {
+          "id": "conges_sante_plafond_2026",
+          "titre": "Congés pour raisons de santé & Contrôle (Nouveaux plafonds 2026)",
+          "source": "temps",
+          "chapitre": 4,
+          "resume": "1er arrêt plafonné à 31j, prolongation max 62j. Maintien de traitement en prolongation uniquement si prescrit par le médecin traitant. Contrôle de présence à domicile par l\\",
+          "score": 22
+        },
+        {
           "id": "temps_ch4_clm_details",
           "titre": "Congé de longue maladie (CLM) - Durée et rémunération",
           "source": "temps",
           "chapitre": 4,
           "resume": "CLM: jusqu\\",
           "score": 21
-        },
-        {
-          "id": "temps_ch2_art6",
-          "titre": "Les congés liés aux naissances",
-          "source": "temps",
-          "chapitre": 2,
-          "resume": "Congé maternité, paternité, accueil de l’enfant, hospitalisation, durées, modalités, rémunération.",
-          "score": 20
         }
       ],
       "topBip": [],
@@ -302,6 +302,14 @@
           "score": 26
         },
         {
+          "id": "conges_sante_plafond_2026",
+          "titre": "Congés pour raisons de santé & Contrôle (Nouveaux plafonds 2026)",
+          "source": "temps",
+          "chapitre": 4,
+          "resume": "1er arrêt plafonné à 31j, prolongation max 62j. Maintien de traitement en prolongation uniquement si prescrit par le médecin traitant. Contrôle de présence à domicile par l\\",
+          "score": 19
+        },
+        {
           "id": "temps_ch2_art3",
           "titre": "Les jours d’ARTT",
           "source": "temps",
@@ -316,14 +324,6 @@
           "chapitre": 2,
           "resume": "Congé maternité, paternité, accueil de l’enfant, hospitalisation, durées, modalités, rémunération.",
           "score": 15
-        },
-        {
-          "id": "temps_ch2_art2",
-          "titre": "Le congé bonifié (outre-mer)",
-          "source": "temps",
-          "chapitre": 2,
-          "resume": "Pour fonctionnaires originaires DOM, tous les 2 ans, max 31 jours calendaires, conditions d’ouverture des droits.",
-          "score": 12
         }
       ],
       "topBip": [],

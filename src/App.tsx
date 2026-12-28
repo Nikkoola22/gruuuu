@@ -11,6 +11,7 @@ import { Toaster, toast } from "sonner"
 import { OrangeGeometricBackground } from "./components/ui/OrangeGeometricBackground.tsx"
 import { FaitAGennevilliersBadge } from "./components/ui/FaitAGennevilliersBadge.tsx"
 import { useNewsFeeds, type RssItem } from "./hooks/useNewsFeeds.ts"
+import { cleanBipMarkdownForSearch } from "./utils/bipCleaner.ts"
 
 
 // Wrapper autour de React.lazy pour gérer automatiquement les erreurs 404 de chunks après un redéploiement Vercel
@@ -906,7 +907,12 @@ Question d'un agent territorial : ${question}
       if (!response.ok) return null
 
       const markdown = await response.text()
-      const plain = markdownToPlainText(markdown)
+      const file = localPath.split('/').pop() || ''
+      const base = file.replace(/\.md$/i, '')
+      const parts = base.split('_').filter(Boolean)
+      const code = parts.length > 0 ? parts[parts.length - 1] : ''
+      const cleaned = cleanBipMarkdownForSearch(markdown, code)
+      const plain = cleaned || markdownToPlainText(markdown)
       cache.set(localPath, plain)
       return plain
     } catch {

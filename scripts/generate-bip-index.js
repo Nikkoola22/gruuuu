@@ -10,6 +10,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { cleanBipMarkdown } from './bip-cleaner.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -280,9 +281,16 @@ function parseMarkdownFile(filePath) {
     }
     const metadata = parseMetadata(content);
     const hierarchy = extractHierarchyFromFilename(filePath);
-    const excerpt = extractContentExcerpt(content);
+    const cleaned = cleanBipMarkdown(content, code);
+    const cleanedSingleLine = cleaned.body.replace(/\s+/g, ' ').trim();
+    const excerpt = cleanedSingleLine
+      ? (cleanedSingleLine.length > 1800
+        ? `${cleanedSingleLine.substring(0, 1800).trim()}...`
+        : cleanedSingleLine)
+      : extractContentExcerpt(content);
+    const cleanedForKeywords = [cleaned.toc.join('\n'), cleaned.body].filter(Boolean).join('\n') || content;
     const keywords = mergeHierarchyKeywords(
-      generateKeywords(title, metadata.section, content),
+      generateKeywords(title, metadata.section, cleanedForKeywords),
       hierarchy.chapitre,
       hierarchy.sousPartie,
     );
@@ -300,7 +308,7 @@ function parseMarkdownFile(filePath) {
       timestamp: metadata.date,
       source: 'bip',
       type: metadata.section || 'general',
-      resume: excerpt.length > 150 ? excerpt.substring(0, 150) + '...' : excerpt,
+      resume: excerpt.length > 160 ? excerpt.substring(0, 160).trim() + '...' : excerpt,
       content: excerpt, // Keeping content for backward compatibility
       motsCles: keywords
     };
@@ -333,6 +341,7 @@ export interface BipFicheIndex {
   code: string;
   localPath: string;
   section: string;
+  sections?: string[];
   chapitre?: string;
   sousPartie?: string;
   timestamp: string;
@@ -359,6 +368,7 @@ export const bipIndex: BipFicheIndex[] = [`;
     resume: ${JSON.stringify(fiche.resume)},
     localPath: "${fiche.localPath}",
     section: "${fiche.section}",
+    sections: ${JSON.stringify(fiche.sections || [fiche.section].filter(Boolean))},
     chapitre: ${JSON.stringify(fiche.chapitre || '')},
     sousPartie: ${JSON.stringify(fiche.sousPartie || '')},
     timestamp: "${fiche.timestamp}",
@@ -379,6 +389,77 @@ export const bipIndex: BipFicheIndex[] = [`;
   return header + '\n' + entries + footer;
 }
 
+function extractDirectoryFromLocalPath(localPath) {
+  const match = String(localPath || '').match(/\/bip_fiches_rag_([^/]+)_\d{8}_\d{6}\//);
+  return match ? match[1] : '';
+}
+
+function getCanonicalScore(fiche) {
+  const dir = extractDirectoryFromLocalPath(fiche.localPath);
+  const fileName = path.basename(fiche.localPath || '', '.md');
+  const firstSegment = fileName.split('_')[0] || '';
+  const dirMatchesPrefix = dir && firstSegment && (dir === firstSegment || dir.startsWith(`${firstSegment}-`) || firstSegment.startsWith(`${dir}-`)) ? 1 : 0;
+  return { dirMatchesPrefix, dir };
+}
+
+function deduplicateFiches(fiches) {
+  const byCode = new Map();
+  let mergedCount = 0;
+
+  for (const fiche of fiches) {
+    const key = String(fiche.code || '').toLowerCase();
+    if (!key) continue;
+
+    if (!byCode.has(key)) {
+      const dir = extractDirectoryFromLocalPath(fiche.localPath);
+      const initialSections = new Set([fiche.section, dir].filter(Boolean));
+      byCode.set(key, {
+        ...fiche,
+        sections: Array.from(initialSections).sort(),
+      });
+      continue;
+    }
+
+    mergedCount += 1;
+    const existing = byCode.get(key);
+    const existingScore = getCanonicalScore(existing);
+    const candidateScore = getCanonicalScore(fiche);
+
+    let pickCandidate = false;
+    if (candidateScore.dirMatchesPrefix !== existingScore.dirMatchesPrefix) {
+      pickCandidate = candidateScore.dirMatchesPrefix > existingScore.dirMatchesPrefix;
+    } else if ((fiche.timestamp || '').localeCompare(existing.timestamp || '') !== 0) {
+      pickCandidate = (fiche.timestamp || '').localeCompare(existing.timestamp || '') > 0;
+    } else {
+      pickCandidate = (fiche.content || '').length > (existing.content || '').length;
+    }
+
+    const winner = pickCandidate ? fiche : existing;
+    const loser = pickCandidate ? existing : fiche;
+
+    const mergedSections = new Set([
+      ...(existing.sections || []),
+      existing.section,
+      extractDirectoryFromLocalPath(existing.localPath),
+      fiche.section,
+      extractDirectoryFromLocalPath(fiche.localPath),
+    ].filter(Boolean));
+
+    const mergedKeywords = Array.from(new Set([
+      ...(winner.motsCles || []),
+      ...(loser.motsCles || []),
+    ])).slice(0, 25);
+
+    byCode.set(key, {
+      ...winner,
+      sections: Array.from(mergedSections).sort(),
+      motsCles: mergedKeywords,
+    });
+  }
+
+  return { uniqueFiches: Array.from(byCode.values()), mergedCount };
+}
+
 /**
  * Main execution
  */
@@ -394,14 +475,14 @@ async function main() {
   }
 
   console.log('\n📄 Parsing markdown files...');
-  const fiches = [];
+  const rawFiches = [];
   let parsed = 0;
   let failed = 0;
 
   for (const filePath of markdownFiles) {
     const fiche = parseMarkdownFile(filePath);
     if (fiche) {
-      fiches.push(fiche);
+      rawFiches.push(fiche);
       parsed++;
       if (parsed % 30 === 0) {
         console.log(`  ... parsed ${parsed}/${markdownFiles.length}`);
@@ -411,7 +492,8 @@ async function main() {
     }
   }
 
-  console.log(`✓ Successfully parsed ${parsed} fiches (${failed} failed)`);
+  const { uniqueFiches: fiches, mergedCount } = deduplicateFiches(rawFiches);
+  console.log(`✓ Successfully parsed ${parsed} fiches (${failed} failed) → ${fiches.length} fiches uniques (${mergedCount} doublons fusionnés)`);
 
   console.log('\n📝 Generating TypeScript file...');
   const typeScriptContent = generateTypeScriptFile(fiches);
@@ -420,7 +502,7 @@ async function main() {
   fs.writeFileSync(OUTPUT_FILE, typeScriptContent, 'utf-8');
 
   console.log(`\n✅ SUCCESS!`);
-  console.log(`   Generated ${fiches.length} BIP fiche entries`);
+  console.log(`   Generated ${fiches.length} unique BIP fiche entries (${mergedCount} duplicates merged)`);
   console.log(`   File size: ${(typeScriptContent.length / 1024).toFixed(2)} KB`);
   console.log(`\n📌 Next steps:`);
   console.log(`   1. Run: npm run build`);

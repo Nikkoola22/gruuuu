@@ -1,63 +1,20 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { cleanBipMarkdown, chunkBipDocument } from './bip-cleaner.mjs';
 
 const DEFAULT_ROOT = path.resolve('public', 'bip', 'output');
-const CHUNK_SIZE = 4000;
+const MAX_CHUNK_SIZE = 1800;
 
-function stripMarkdown(markdown) {
-  return markdown
-    .replace(/^---[\s\S]*?---\s*/m, '')
-    .replace(/^#{1,6}\s+/gm, '')
-    .replace(/^>\s?/gm, '')
-    .replace(/^[-*+]\s+/gm, '')
-    .replace(/^\d+[.)]\s+/gm, '')
-    .replace(/\*\*(.*?)\*\*/g, '$1')
-    .replace(/\*(.*?)\*/g, '$1')
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/\[(.*?)\]\((.*?)\)/g, '$1')
-    .replace(/^\s*---\s*$/gm, '')
-    .replace(/[ \t]+\n/g, '\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
-}
-
-function splitIntoChunks(text, maxLen = CHUNK_SIZE) {
-  const chunks = [];
-  let cursor = 0;
-
-  while (cursor < text.length) {
-    const remaining = text.length - cursor;
-    if (remaining <= maxLen) {
-      chunks.push(text.slice(cursor).trim());
-      break;
-    }
-
-    const window = text.slice(cursor, cursor + maxLen);
-    let cut = Math.max(
-      window.lastIndexOf('\n\n'),
-      window.lastIndexOf('\n'),
-      window.lastIndexOf('. '),
-      window.lastIndexOf('; '),
-      window.lastIndexOf(', '),
-      window.lastIndexOf(' ')
-    );
-
-    if (cut < Math.floor(maxLen * 0.6)) {
-      cut = maxLen;
-    }
-
-    const part = text.slice(cursor, cursor + cut).trim();
-    if (part.length > 0) {
-      chunks.push(part);
-    }
-
-    cursor += cut;
-    while (cursor < text.length && /\s/.test(text[cursor])) {
-      cursor += 1;
-    }
-  }
-
-  return chunks;
+function extractCodeAndHierarchy(mdPath) {
+  const base = path.basename(mdPath, '.md');
+  const parts = base.split('_').filter(Boolean);
+  const code = parts.length > 0 ? parts[parts.length - 1] : '';
+  const hierarchyLabel = parts
+    .slice(0, -1)
+    .map((segment) => segment.replace(/-/g, ' ').replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+    .join(' > ');
+  return { code, hierarchyLabel };
 }
 
 async function walkMarkdownFiles(dirPath) {
@@ -78,26 +35,43 @@ async function walkMarkdownFiles(dirPath) {
 
 async function convertFile(mdPath) {
   const raw = await fs.readFile(mdPath, 'utf8');
-  const plain = stripMarkdown(raw);
-  const chunks = splitIntoChunks(plain, CHUNK_SIZE).map((content, index) => ({
-    id: index + 1,
-    content,
-    length: content.length,
-  }));
+  const { code, hierarchyLabel } = extractCodeAndHierarchy(mdPath);
+  const cleaned = cleanBipMarkdown(raw, code);
+  const chunks = cleaned.isError
+    ? []
+    : chunkBipDocument(cleaned, { maxChunkSize: MAX_CHUNK_SIZE, hierarchyLabel });
 
   const jsonPath = mdPath.replace(/\.md$/i, '.json');
   await fs.writeFile(jsonPath, `${JSON.stringify(chunks, null, 2)}\n`, 'utf8');
+  return { skipped: cleaned.isError, empty: !cleaned.isError && chunks.length === 0, chunkCount: chunks.length };
 }
 
 async function main() {
   const root = path.resolve(process.argv[2] || DEFAULT_ROOT);
   const mdFiles = await walkMarkdownFiles(root);
 
+  let validFiles = 0;
+  let skippedErrorFiles = 0;
+  let emptyValidFiles = 0;
+  let totalChunks = 0;
+
   for (const mdFile of mdFiles) {
-    await convertFile(mdFile);
+    const res = await convertFile(mdFile);
+    if (res.skipped) {
+      skippedErrorFiles += 1;
+    } else {
+      validFiles += 1;
+      if (res.empty) {
+        emptyValidFiles += 1;
+        console.warn(`WARN empty body after cleaning: ${mdFile}`);
+      }
+      totalChunks += res.chunkCount;
+    }
   }
 
-  console.log(`Converted ${mdFiles.length} markdown files to JSON in ${root}`);
+  console.log(
+    `Converted ${validFiles} valid BIP markdown files into ${totalChunks} semantic chunks (${skippedErrorFiles} error pages cleared, ${emptyValidFiles} empty valid files) in ${root}`
+  );
 }
 
 main().catch((error) => {

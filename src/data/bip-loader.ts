@@ -5,6 +5,7 @@
 
 import { bipIndex } from './bip-index'
 import { BIP_FILE_CATEGORIES } from './bip-files'
+import { cleanBipMarkdownForSearch } from '../utils/bipCleaner'
 
 export interface BipFiche {
   code: string;
@@ -63,7 +64,18 @@ function mapIndexEntryToFiche(entry: typeof bipIndex[number], content?: string):
   };
 }
 
-function normalizeMarkdownForSearch(markdown: string): string {
+function extractCodeFromPath(localPath?: string): string {
+  if (!localPath) return '';
+  const file = localPath.split('/').pop() || '';
+  const base = file.replace(/\.md$/i, '');
+  const parts = base.split('_').filter(Boolean);
+  return parts.length > 0 ? parts[parts.length - 1] : '';
+}
+
+function normalizeMarkdownForSearch(markdown: string, localPath?: string): string {
+  const cleaned = cleanBipMarkdownForSearch(markdown, extractCodeFromPath(localPath));
+  if (cleaned) return cleaned;
+
   const withoutFrontMatter = markdown.replace(/^---[\s\S]*?---\s*/m, '');
 
   return withoutFrontMatter
@@ -98,7 +110,7 @@ async function fetchFullMarkdownContent(localPath?: string): Promise<string | un
     const response = await fetch(requestPath, { cache: 'force-cache' });
     if (!response.ok) return undefined;
     const markdown = await response.text();
-    const normalized = normalizeMarkdownForSearch(markdown);
+    const normalized = normalizeMarkdownForSearch(markdown, localPath);
     if (!normalized) return undefined;
     markdownContentCache.set(localPath, normalized);
     return normalized;
@@ -138,9 +150,13 @@ function getEntriesFromCategoryPaths(filePaths: string[]): typeof bipIndex {
   }
 
   return bipIndex.filter(entry =>
-    targetDirectories.some(directory =>
-      entry.localPath.includes(`/bip_fiches_rag_${directory}_`),
-    ),
+    targetDirectories.some(directory => {
+      const entrySections = (entry as { sections?: string[] }).sections;
+      return (
+        entry.localPath.includes(`/bip_fiches_rag_${directory}_`) ||
+        (Array.isArray(entrySections) && entrySections.includes(directory))
+      );
+    }),
   );
 }
 

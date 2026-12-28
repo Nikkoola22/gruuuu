@@ -264,65 +264,208 @@ router.get('/fp-rss', async (req, res) => {
   }
 });
 
-// Route pour récupérer les actualités CFDT Interco
+// Cache mémoire stale-if-error pour le flux CFDT Interco (dev local)
+let intercoCache = {
+  data: null,
+  timestamp: 0,
+  ttl: 10 * 60 * 1000
+};
+
+const INTERCO_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const INTERCO_RSS_URLS = [
+  'https://interco.cfdt.fr/feed/',
+  'https://interco.cfdt.fr/actualites/feed/'
+];
+const INTERCO_WP_API_URL = 'https://interco.cfdt.fr/wp-json/wp/v2/posts?per_page=10&_embed';
+const INTERCO_GNEWS_URL = 'https://news.google.com/rss/search?q=site:interco.cfdt.fr&hl=fr&gl=FR&ceid=FR:fr';
+
+function decodeIntercoEntities(str) {
+  return String(str || '')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&rsquo;/gi, '’')
+    .replace(/&lsquo;/gi, '‘')
+    .replace(/&rdquo;/gi, '”')
+    .replace(/&ldquo;/gi, '“')
+    .replace(/&laquo;/gi, '«')
+    .replace(/&raquo;/gi, '»')
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&amp;/gi, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function stripIntercoHtml(html) {
+  return decodeIntercoEntities(String(html || '').replace(/<[^>]*>/g, ' '));
+}
+
+function inferIntercoCategory(title) {
+  const t = String(title || '').toLowerCase();
+  if (t.includes('pjj') || t.includes('justice') || t.includes('greffier') || t.includes('judiciaire') || t.includes('psychologue') || t.includes('cours d’appel') || t.includes("cours d'appel")) {
+    return 'Justice & PJJ';
+  }
+  if (t.includes('police') || t.includes('intérieur') || t.includes('interieur') || t.includes('préfecture') || t.includes('prefecture') || t.includes('gendarme')) {
+    return "Ministère de l'Intérieur";
+  }
+  if (t.includes('csa') || t.includes('cap ') || t.includes('cap\u00a0') || t.includes('comité social') || t.includes('commission consultative') || t.includes('ccp')) {
+    return 'Dialogue social & CSA';
+  }
+  if (t.includes('épargne') || t.includes('epargne') || t.includes('temps') || t.includes('service public') || t.includes('grève') || t.includes('greve') || t.includes('mobilisation') || t.includes('salaire') || t.includes('retraite')) {
+    return 'Fonction publique';
+  }
+  return 'Actu CFDT Interco';
+}
+
+function sortAndDedupeInterco(items, limit = 10) {
+  const seen = new Set();
+  const unique = [];
+  for (const item of items) {
+    if (!item || !item.title) continue;
+    const key = item.title.toLowerCase().replace(/[^a-z0-9àâäéèêëîïôöùûüç]+/g, ' ').trim();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    unique.push(item);
+  }
+  return unique
+    .sort((a, b) => (new Date(b.pubDate).getTime() || 0) - (new Date(a.pubDate).getTime() || 0))
+    .slice(0, limit);
+}
+
+// Route pour récupérer les actualités CFDT Interco (multi-sources avec secours Google News)
 router.get('/interco-rss', async (req, res) => {
   try {
-    const fetch = (await import('node-fetch')).default;
+    const now = Date.now();
+    if (intercoCache.data && (now - intercoCache.timestamp < intercoCache.ttl)) {
+      return res.status(200).json({ items: intercoCache.data, cached: true });
+    }
+
     const xml2js = await import('xml2js');
     const parser = new xml2js.default.Parser();
+    let result = null;
 
-    const rssUrl = "https://interco.cfdt.fr/actualites/feed/";
-    console.log(`📡 Récupération du flux Interco CFDT: ${rssUrl}`);
-
-    const response = await fetch(rssUrl, {
-      signal: AbortSignal.timeout(5000),
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+    // 1. RSS direct CFDT Interco
+    for (const rssUrl of INTERCO_RSS_URLS) {
+      try {
+        const response = await globalThis.fetch(rssUrl, {
+          signal: AbortSignal.timeout(4000),
+          headers: { 'User-Agent': INTERCO_UA }
+        });
+        if (!response.ok) continue;
+        const xmlText = await response.text();
+        if (!xmlText.includes('<rss') && !xmlText.includes('<feed')) continue;
+        const jsonData = await parser.parseStringPromise(xmlText);
+        const articles = (jsonData.rss?.channel?.[0]?.item || []).slice(0, 12).map((item) => {
+          const title = decodeIntercoEntities(item.title?.[0] || 'Sans titre');
+          const link = item.link?.[0] || 'https://interco.cfdt.fr/actualites/';
+          const pubDate = item.pubDate?.[0] || new Date().toISOString();
+          const category = decodeIntercoEntities(
+            Array.isArray(item.category) ? item.category[0] : (item.category || '')
+          ) || inferIntercoCategory(title);
+          const descriptionHtml = item.description?.[0] || '';
+          const combinedHtml = (item['content:encoded']?.[0] || '') + descriptionHtml;
+          const imgMatch = combinedHtml.match(/<img[^>]+src=["']([^"']+)["']/i);
+          const imageUrl = imgMatch ? imgMatch[1] : null;
+          const description = stripIntercoHtml(descriptionHtml).substring(0, 180) || 'Actualité publiée par la fédération CFDT Interco.';
+          return { title, link, pubDate, category, description, imageUrl };
+        });
+        const sorted = sortAndDedupeInterco(articles, 10);
+        if (sorted.length > 0) {
+          result = { items: sorted, source: 'rss' };
+          break;
+        }
+      } catch {
+        // Continuer vers la source suivante
       }
-    });
-
-    if (!response.ok) {
-      console.warn(`⚠️ Erreur fetch Interco RSS (${response.status}) - Utilisation des données de secours`);
-      return res.status(200).json({ items: FALLBACK_INTERCO_ARTICLES });
     }
 
-    const xmlText = await response.text();
-    const jsonData = await parser.parseStringPromise(xmlText);
-
-    const articles = (jsonData.rss?.channel?.[0]?.item || []).slice(0, 10).map((item) => {
-      const title = item.title?.[0] || 'Sans titre';
-      const link = item.link?.[0] || '#';
-      const pubDate = item.pubDate?.[0] || new Date().toISOString();
-      const category = Array.isArray(item.category) ? item.category[0] : (item.category || '');
-      
-      const descriptionHtml = item.description?.[0] || '';
-      const contentEncodedHtml = item['content:encoded']?.[0] || '';
-      const combinedHtml = contentEncodedHtml + descriptionHtml;
-      
-      const imgMatch = combinedHtml.match(/<img[^>]+src=["']([^"']+)["']/i);
-      const imageUrl = imgMatch ? imgMatch[1] : null;
-      const description = descriptionHtml.replace(/<[^>]*>/g, '').trim().substring(0, 150) || '';
-
-      return {
-        title,
-        link,
-        pubDate,
-        category,
-        description,
-        imageUrl
-      };
-    });
-
-    if (articles.length === 0) {
-      return res.status(200).json({ items: FALLBACK_INTERCO_ARTICLES });
+    // 2. API WordPress directe
+    if (!result) {
+      try {
+        const response = await globalThis.fetch(INTERCO_WP_API_URL, {
+          signal: AbortSignal.timeout(4000),
+          headers: { 'User-Agent': INTERCO_UA, Accept: 'application/json' }
+        });
+        if (response.ok) {
+          const posts = await response.json();
+          if (Array.isArray(posts) && posts.length > 0) {
+            const articles = posts.map((post) => {
+              const title = stripIntercoHtml(post.title?.rendered || 'Sans titre');
+              const link = post.link || 'https://interco.cfdt.fr/actualites/';
+              const pubDate = post.date_gmt ? `${post.date_gmt}Z` : (post.date || new Date().toISOString());
+              const embeddedTerms = post._embedded?.['wp:term']?.[0];
+              const category = decodeIntercoEntities(embeddedTerms?.[0]?.name || '') || inferIntercoCategory(title);
+              const imageUrl = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || null;
+              const description = stripIntercoHtml(post.excerpt?.rendered || '').substring(0, 180) || 'Actualité publiée par la fédération CFDT Interco.';
+              return { title, link, pubDate, category, description, imageUrl };
+            });
+            const sorted = sortAndDedupeInterco(articles, 10);
+            if (sorted.length > 0) result = { items: sorted, source: 'wp-api' };
+          }
+        }
+      } catch {
+        // Continuer vers Google News
+      }
     }
 
-    console.log(`✅ ${articles.length} actualités Interco CFDT trouvées`);
-    res.status(200).json({ items: articles });
+    // 3. Secours temps réel Google News (site:interco.cfdt.fr)
+    if (!result) {
+      try {
+        const response = await globalThis.fetch(INTERCO_GNEWS_URL, {
+          signal: AbortSignal.timeout(5000),
+          headers: { 'User-Agent': INTERCO_UA }
+        });
+        if (response.ok) {
+          const xmlText = await response.text();
+          const jsonData = await parser.parseStringPromise(xmlText);
+          const rawItems = jsonData.rss?.channel?.[0]?.item || [];
+          const articles = rawItems.map((item) => {
+            const rawTitle = decodeIntercoEntities(item.title?.[0] || '');
+            const title = rawTitle.replace(/\s*[-–—]\s*CFDT Interco$/i, '').trim();
+            const link = item.link?.[0] || 'https://interco.cfdt.fr/actualites/';
+            const pubDate = item.pubDate?.[0] || new Date().toISOString();
+            const category = inferIntercoCategory(title);
+            const cleanDesc = stripIntercoHtml(item.description?.[0] || '')
+              .replace(/\s*CFDT Interco$/i, '')
+              .trim();
+            const sameAsTitle =
+              !cleanDesc ||
+              cleanDesc.length < 25 ||
+              cleanDesc.toLowerCase().includes(title.toLowerCase().slice(0, 24));
+            const description = sameAsTitle
+              ? 'Actualité publiée par la fédération CFDT Interco.'
+              : cleanDesc.substring(0, 180);
+            return { title, link, pubDate, category, description, imageUrl: null };
+          });
+          const sorted = sortAndDedupeInterco(articles, 10);
+          if (sorted.length > 0) result = { items: sorted, source: 'google-news-site' };
+        }
+      } catch {
+        // Fallback cache ci-dessous
+      }
+    }
 
+    if (result && result.items.length > 0) {
+      intercoCache = { data: result.items, timestamp: now, ttl: intercoCache.ttl };
+      console.log(`✅ ${result.items.length} actualités Interco CFDT trouvées (source: ${result.source})`);
+      return res.status(200).json({ items: result.items, source: result.source });
+    }
+
+    if (intercoCache.data && intercoCache.data.length > 0) {
+      return res.status(200).json({ items: intercoCache.data, stale: true });
+    }
+
+    console.warn('⚠️ Sources Interco indisponibles — utilisation des données de secours');
+    return res.status(200).json({ items: FALLBACK_INTERCO_ARTICLES });
   } catch (error) {
-    console.warn("⚠️ Erreur Interco RSS (fallback activé):", error.message);
-    res.status(200).json({ items: FALLBACK_INTERCO_ARTICLES });
+    console.warn('⚠️ Erreur Interco RSS (fallback activé):', error.message);
+    if (intercoCache.data && intercoCache.data.length > 0) {
+      return res.status(200).json({ items: intercoCache.data, stale: true });
+    }
+    return res.status(200).json({ items: FALLBACK_INTERCO_ARTICLES });
   }
 });
 

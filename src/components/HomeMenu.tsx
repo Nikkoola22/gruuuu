@@ -877,7 +877,7 @@ const HomeMenu: React.FC<HomeMenuProps> = ({
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
                         target.onerror = null;
-                        target.src = `${BASE_URL}images/votez_cfdt.png`;
+                        target.src = `${BASE_URL}logo-cfdt.jpg`;
                       }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-1">

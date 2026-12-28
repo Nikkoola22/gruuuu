@@ -1,7 +1,7 @@
 import type { IntercoNewsItem } from '../hooks/useNewsFeeds.ts';
 import { getFallbackIntercoImage } from '../hooks/useNewsFeeds.ts';
 
-const CACHE_KEY = 'cfdt_interco_scraped_9_cards_v1';
+const CACHE_KEY = 'cfdt_interco_scraped_9_cards_v2';
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes de cache
 
 interface CacheData {
@@ -30,43 +30,48 @@ export async function scrapeInterco9Cards(baseUrl = ''): Promise<IntercoNewsItem
 
   // 2. Récupération via la route backend same-origin (/api/interco-rss) conforme à la politique CSP (connect-src 'self')
   try {
-    const res = await fetch('/api/interco-rss', { signal: AbortSignal.timeout(6000) });
+    const res = await fetch('/api/interco-rss', { signal: AbortSignal.timeout(10000) });
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data.items) && data.items.length > 0) {
-        const fromApi: IntercoNewsItem[] = data.items.slice(0, 9).map((it: {
-          title?: string;
-          link?: string;
-          pubDate?: string;
-          category?: string;
-          categories?: string[];
-          description?: string;
-          imageUrl?: string;
-          thumbnail?: string;
-          enclosure?: { link?: string };
-        }) => {
-          const title = (it.title || '').replace(/^•\s*/, '').trim();
-          const category = it.category || (it.categories && it.categories[0]) || 'Actu générale';
-          const rawImg = it.imageUrl || it.thumbnail || it.enclosure?.link;
-          const img = rawImg && !rawImg.includes('logo-cfdt')
-            ? rawImg
-            : getFallbackIntercoImage(title, category, baseUrl);
-          return {
-            title,
-            link: it.link || 'https://interco.cfdt.fr/actualites/',
-            pubDate: it.pubDate || new Date().toISOString(),
-            category,
-            description: (it.description || '').replace(/<[^>]*>/g, '').trim().substring(0, 150),
-            imageUrl: img
-          };
-        });
+        const fromApi: IntercoNewsItem[] = data.items
+          .map((it: {
+            title?: string;
+            link?: string;
+            pubDate?: string;
+            category?: string;
+            categories?: string[];
+            description?: string;
+            imageUrl?: string;
+            thumbnail?: string;
+            enclosure?: { link?: string };
+          }) => {
+            const title = (it.title || '').replace(/^•\s*/, '').trim();
+            const category = it.category || (it.categories && it.categories[0]) || 'Actu générale';
+            const rawImg = it.imageUrl || it.thumbnail || it.enclosure?.link;
+            const img = rawImg && !rawImg.includes('logo-cfdt')
+              ? rawImg
+              : getFallbackIntercoImage(title, category, baseUrl);
+            return {
+              title,
+              link: it.link || 'https://interco.cfdt.fr/actualites/',
+              pubDate: it.pubDate || new Date().toISOString(),
+              category,
+              description: (it.description || '').replace(/<[^>]*>/g, '').trim().substring(0, 180),
+              imageUrl: img
+            };
+          })
+          .sort((a: IntercoNewsItem, b: IntercoNewsItem) =>
+            (new Date(b.pubDate).getTime() || 0) - (new Date(a.pubDate).getTime() || 0)
+          )
+          .slice(0, 9);
 
         try {
           localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), items: fromApi }));
         } catch {
           // Ignorer si localStorage plein
         }
-        return fromApi.slice(0, 9);
+        return fromApi;
       }
     }
   } catch {

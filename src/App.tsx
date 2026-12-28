@@ -1547,16 +1547,7 @@ ${indicesFactuels}
               )}
             </div>
 
-            {/* 3. Bannière Élections CFDT (Centre sur grand écran, ligne dédiée sur fenêtre réduite md/lg) */}
-            <div className="order-4 xl:order-3 hidden md:flex w-full xl:w-auto items-center justify-center xl:flex-grow xl:mx-3 min-w-0 pt-1 xl:pt-0">
-              <img
-                src={`${BASE_URL}images/footer_banner.png`}
-                alt="Votons CFDT ! S'engager pour chacun, agir pour tous - Élections professionnelles 10 décembre 2026 - Interco Gennevilliers"
-                className="h-14 sm:h-20 md:h-24 lg:h-28 xl:h-32 w-auto max-w-full object-contain rounded-xl shadow-md border border-orange-500/30 hover:border-orange-500/60 transition-all duration-300 hover:scale-[1.03]"
-              />
-            </div>
-
-            {/* 4. Actions / Toggles (Droite) */}
+            {/* 3. Actions / Toggles (Droite) */}
             <div className="order-2 sm:order-3 xl:order-4 flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               <button
                 onClick={() => setShowMacMenuBar(prev => !prev)}
@@ -2427,13 +2418,6 @@ ${indicesFactuels}
         }}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-center items-center gap-2 mb-3">
-            <img
-              src={`${BASE_URL}images/votez_cfdt.png`}
-              alt="Votre Voix Notre Action - Votez CFDT"
-              className="h-20 sm:h-28 w-auto object-contain drop-shadow-lg"
-            />
-          </div>
           <div className="flex justify-center items-center gap-2 mb-3">
             <span className="text-orange-300 font-bold text-lg tracking-wide">CFDT Gennevilliers</span>
           </div>

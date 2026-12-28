@@ -159,54 +159,46 @@ export const getFallbackIntercoImage = (title = '', category = '', baseUrl = '')
   const t = (title + ' ' + category).toLowerCase();
   const cleanBase = baseUrl.endsWith('/') ? baseUrl : (baseUrl ? baseUrl + '/' : '');
 
-  // 1. CFDT Police
+  // Thématiques récentes (illustrations SVG vectorielles pérennes de public/interco/)
   if (t.includes('police')) {
-    return `${cleanBase}interco/card-1-police.png`;
+    return `${cleanBase}interco/actu-cfdt-police.svg`;
   }
-  // 2. Mobilisation du 5 novembre
-  if (t.includes('5 novembre') || t.includes('grève') || t.includes('greve') || t.includes('préavis') || t.includes('preavis')) {
-    return `${cleanBase}interco/card-2-greve5nov.png`;
+  if (t.includes('intérieur') || t.includes('interieur') || t.includes('préfecture') || t.includes('prefecture')) {
+    return `${cleanBase}interco/actu-prefectures-psc.svg`;
   }
-  // 3. Émeutes et dégradations du 17 octobre
-  if (t.includes('émeute') || t.includes('emeute') || t.includes('17 octobre') || t.includes('dégradation') || t.includes('degradation') || t.includes('saccage')) {
-    return `${cleanBase}interco/card-3-emeutes17oct.png`;
+  if (t.includes('pjj') || t.includes('stemo') || t.includes('protection judiciaire') || t.includes('jeunesse')) {
+    return `${cleanBase}interco/actu-pjj-jeunesse.svg`;
   }
-  // 4. Réformes, référés et dématérialisation
-  if (t.includes('réforme') || t.includes('reforme') || t.includes('référé') || t.includes('refere') || t.includes('dématérialisation') || t.includes('dematerialisation')) {
-    return `${cleanBase}interco/card-4-reformes-dsj.png`;
+  if (t.includes('greffier') || t.includes('justice') || t.includes('judiciaire') || t.includes('cour d') || t.includes('cours d') || t.includes('magistrat') || t.includes('tribunal')) {
+    return `${cleanBase}interco/actu-justice-magistrats.svg`;
   }
-  // 5. Les promesses n'engagent que ceux qui y croient
-  if (t.includes('promesse') || t.includes('dsj') || t.includes('vieil adage')) {
-    return `${cleanBase}interco/card-5-promesses-dsj.png`;
+  if (t.includes('psychologue') || t.includes('santé') || t.includes('sante') || t.includes('social')) {
+    return `${cleanBase}interco/actu-sante-social.svg`;
   }
-  // 6. Mobilisations lycéennes : Jeunesse engagée / plutôt que réprimer
-  if (t.includes('jeunesse') || t.includes('engagée') || t.includes('engagee') || t.includes('réprimer') || t.includes('reprimer') || t.includes('plutôt que')) {
-    return `${cleanBase}interco/card-6-jeunesse-engagee.png`;
+  if (t.includes('csa') || t.includes('cap ') || t.includes('cap\u00a0') || t.includes('ccp') || t.includes('commission consultative') || t.includes('comité social') || t.includes('dialogue social')) {
+    return `${cleanBase}interco/actu-csa-dialogue-social.svg`;
   }
-  // 7. À la PJJ, des équipes sous forte tension
-  if (t.includes('pjj') || t.includes('forte tension') || t.includes('milieu ouvert') || t.includes('tension')) {
-    return `${cleanBase}interco/card-7-pjj-tension.png`;
+  if (t.includes('épargne') || t.includes('epargne') || t.includes('formation') || t.includes('cnfpt') || t.includes('cadres')) {
+    return `${cleanBase}interco/actu-cnfpt-formation.svg`;
   }
-  // 8. Manifestations lycéennes : soutien mouvements pacifiques (6 octobre)
-  if (t.includes('pacifique') || t.includes('lycéen') || t.includes('lyceen') || t.includes('6 octobre')) {
-    return `${cleanBase}interco/card-8-manif-lyceens-6oct.png`;
+  if (t.includes('grève') || t.includes('greve') || t.includes('préavis') || t.includes('preavis') || t.includes('mobilisation')) {
+    return `${cleanBase}interco/actu-greve-5nov.svg`;
   }
-  // 9. Mobilisation du 29 septembre 2026
-  if (t.includes('29 septembre')) {
-    return `${cleanBase}interco/card-9-greve-29sept.png`;
+  if (t.includes('service public') || t.includes('collectivit') || t.includes('déshumanisation') || t.includes('deshumanisation') || t.includes('démantèlement')) {
+    return `${cleanBase}interco/actu-soutien-collectivites.svg`;
   }
 
-  // Fallback déterministe sur les 9 vraies cartes
+  // Fallback déterministe sur les illustrations vectorielles thématiques
   const fallbackList = [
-    'interco/card-1-police.png',
-    'interco/card-2-greve5nov.png',
-    'interco/card-3-emeutes17oct.png',
-    'interco/card-4-reformes-dsj.png',
-    'interco/card-5-promesses-dsj.png',
-    'interco/card-6-jeunesse-engagee.png',
-    'interco/card-7-pjj-tension.png',
-    'interco/card-8-manif-lyceens-6oct.png',
-    'interco/card-9-greve-29sept.png'
+    'interco/actu-csa-dialogue-social.svg',
+    'interco/actu-soutien-collectivites.svg',
+    'interco/actu-justice-magistrats.svg',
+    'interco/actu-prefectures-psc.svg',
+    'interco/actu-sante-social.svg',
+    'interco/actu-cnfpt-formation.svg',
+    'interco/actu-pjj-jeunesse.svg',
+    'interco/actu-tribunal-missions.svg',
+    'interco/actu-egalite-sante.svg'
   ];
   const idx = Math.abs((title || '').length) % fallbackList.length;
   return `${cleanBase}${fallbackList[idx]}`;
@@ -216,76 +208,76 @@ export const getFallbackIntercoImage = (title = '', category = '', baseUrl = '')
 
 export const FALLBACK_INTERCO_NEWS: IntercoNewsItem[] = [
   {
-    title: "Création du syndicat CFDT Police",
-    link: "https://interco.cfdt.fr/creation-du-syndicat-cfdt-police/",
-    pubDate: "2026-10-20T10:30:00.000Z",
-    category: "Actu générale",
-    description: "La CFDT se relance dans la police nationale avec la création du syndicat CFDT Police au sein de la fédération CFDT Interco",
-    imageUrl: "interco/card-1-police.png"
+    title: "Le compte épargne-temps",
+    link: "https://interco.cfdt.fr/actualites/",
+    pubDate: "2026-12-19T18:24:28.000Z",
+    category: "Fonction publique",
+    description: "Tout savoir sur l'alimentation, la conservation et l'utilisation du compte épargne-temps dans la fonction publique.",
+    imageUrl: "interco/actu-cnfpt-formation.svg"
   },
   {
-    title: "Mobilisation du 5 novembre 2026 : préavis de grève",
-    link: "https://interco.cfdt.fr/appel-a-la-greve-et-mobilisation-du-5-novembre-2026/",
-    pubDate: "2026-10-24T08:00:00.000Z",
-    category: "Actu générale",
-    description: "La CFDT Fonctions publiques a écrit au ministre de la Fonction publique pour déposer un préavis de grève, qui couvre les agents des trois versants de la Fonction publique.",
-    imageUrl: "interco/card-2-greve5nov.png"
+    title: "La CFDT remercie tous les agents du ministère de l’Intérieur pour leurs votes",
+    link: "https://interco.cfdt.fr/actualites/",
+    pubDate: "2026-12-15T11:09:35.000Z",
+    category: "Ministère de l'Intérieur",
+    description: "Actualité publiée par la fédération CFDT Interco suite aux scrutins professionnels.",
+    imageUrl: "interco/actu-prefectures-psc.svg"
   },
   {
-    title: "Après les émeutes et dégradations du 17 octobre 2026",
-    link: "https://interco.cfdt.fr/soutien-agents-collectivites-violences-urbaines/",
-    pubDate: "2026-10-19T14:15:00.000Z",
-    category: "Actu générale",
-    description: "La fédération CFDT Interco condamne fermement les saccages, apporte sa solidarité aux agents touchés et s'interroge sur le sous-dimensionnement des dispositifs de maintien de l'ordre",
-    imageUrl: "interco/card-3-emeutes17oct.png"
+    title: "Commission Consultative Paritaire (CCP)",
+    link: "https://interco.cfdt.fr/actualites/",
+    pubDate: "2026-12-02T15:10:38.000Z",
+    category: "Dialogue social & CSA",
+    description: "Compte-rendu et positions de la CFDT Interco en commission consultative paritaire.",
+    imageUrl: "interco/actu-csa-dialogue-social.svg"
   },
   {
-    title: "Réformes, référés et dématérialisation : où sont les moyens ?",
-    link: "https://interco.cfdt.fr/reformes-referes-dematerialisation-ou-sont-les-moyens/",
-    pubDate: "2026-10-15T09:00:00.000Z",
-    category: "Protection judiciaire de la jeunesse",
-    description: "Déclaration liminaire de la CFDT au CSA Services Judiciaires du 15 octobre 2026",
-    imageUrl: "interco/card-4-reformes-dsj.png"
+    title: "CAP N° 5 : Greffiers des services judiciaires",
+    link: "https://interco.cfdt.fr/actualites/",
+    pubDate: "2026-12-02T11:48:54.000Z",
+    category: "Justice & PJJ",
+    description: "Déclaration et suivi des dossiers des greffiers des services judiciaires par la CFDT Interco.",
+    imageUrl: "interco/actu-justice-magistrats.svg"
   },
   {
-    title: "Les promesses n'engagent que ceux qui y croient, vieil adage remis au goût du jour à la DSJ",
-    link: "https://interco.cfdt.fr/les-promesses-nengagent-que-ceux-qui-y-croient/",
-    pubDate: "2026-09-17T09:00:00.000Z",
-    category: "Protection judiciaire de la jeunesse",
-    description: "Déclaration liminaire de la CFDT au CSA Services Judiciaires du 17 septembre 2026",
-    imageUrl: "interco/card-5-promesses-dsj.png"
+    title: "CSA Administration centrale",
+    link: "https://interco.cfdt.fr/actualites/",
+    pubDate: "2026-12-02T11:25:38.000Z",
+    category: "Dialogue social & CSA",
+    description: "Déclaration liminaire et interventions de la CFDT Interco au Comité social d'administration centrale.",
+    imageUrl: "interco/actu-csa-dialogue-social.svg"
   },
   {
-    title: "Mobilisations lycéennes : Écouter, dialoguer, construire des réponses PLUTÔT QUE RÉPRIMER !",
-    link: "https://interco.cfdt.fr/mobilisations-lyceennes-ecouter-dialoguer/",
-    pubDate: "2026-10-10T09:00:00.000Z",
-    category: "Protection judiciaire de la jeunesse",
-    description: "Pour garantir les droits et l'avenir de la jeunesse",
-    imageUrl: "interco/card-6-jeunesse-engagee.png"
+    title: "Comité social d’administration : Cours d’appel, Cour de cassation",
+    link: "https://interco.cfdt.fr/actualites/",
+    pubDate: "2026-12-02T11:25:34.000Z",
+    category: "Justice & PJJ",
+    description: "Actualité et revendications CFDT Interco au CSA des cours d'appel et de la Cour de cassation.",
+    imageUrl: "interco/actu-tribunal-missions.svg"
   },
   {
-    title: "À la PJJ, des équipes sous forte tension",
-    link: "https://interco.cfdt.fr/declaration-csa-pjj-octobre-2026/",
-    pubDate: "2026-10-08T11:00:00.000Z",
-    category: "Protection judiciaire de la jeunesse",
-    description: "Déclaration préliminaire de la CFDT au CSA PJJ du 08 octobre 2026",
-    imageUrl: "interco/card-7-pjj-tension.png"
+    title: "Message de la CFDT aux psychologues du ministère de la Justice",
+    link: "https://interco.cfdt.fr/actualites/",
+    pubDate: "2026-12-01T16:58:35.000Z",
+    category: "Justice & PJJ",
+    description: "Point d'actualité et accompagnement de la CFDT pour les psychologues de la Justice.",
+    imageUrl: "interco/actu-sante-social.svg"
   },
   {
-    title: "Manifestations lycéennes : La fédération CFDT Interco soutient les mouvements pacifiques et dénonce les violences",
-    link: "https://interco.cfdt.fr/manifestations-lyceennes-soutien-mouvements-pacifiques/",
-    pubDate: "2026-10-06T10:00:00.000Z",
-    category: "Actu générale",
-    description: "La fédération CFDT Interco appelle aussi les pouvoirs publics à entendre les revendications des lycéens et à apporter une réponse prompte et significative",
-    imageUrl: "interco/card-8-manif-lyceens-6oct.png"
+    title: "La PJJ du terrain n’est pas celle des discours",
+    link: "https://interco.cfdt.fr/actualites/",
+    pubDate: "2026-11-27T08:00:00.000Z",
+    category: "Justice & PJJ",
+    description: "Alerte de la CFDT Interco sur les réalités de terrain et les moyens à la Protection judiciaire de la jeunesse.",
+    imageUrl: "interco/actu-pjj-jeunesse.svg"
   },
   {
-    title: "Mobilisation du 29 septembre 2026 : la CFDT Interco dénonce dans la fonction publique des conditions de travail et d'emploi qui se dégradent",
-    link: "https://interco.cfdt.fr/mobilisation-29-septembre-2026/",
-    pubDate: "2026-09-29T08:00:00.000Z",
-    category: "Actu générale",
-    description: "À l'occasion de la mobilisation de ce jour, la CFDT Interco alerte sur la situation des agents de la fonction publique, confrontés à une dégradation continue de leurs conditions de travail et d'emploi.",
-    imageUrl: "interco/card-9-greve-29sept.png"
+    title: "Halte à la déshumanisation et au démantèlement du service public",
+    link: "https://interco.cfdt.fr/actualites/",
+    pubDate: "2026-11-10T08:00:00.000Z",
+    category: "Fonction publique",
+    description: "Mobilisation et revendications de la fédération CFDT Interco pour la défense des services publics.",
+    imageUrl: "interco/actu-soutien-collectivites.svg"
   }
 ];
 

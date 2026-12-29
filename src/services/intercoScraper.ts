@@ -1,8 +1,9 @@
 import type { IntercoNewsItem } from '../hooks/useNewsFeeds.ts';
 import { getFallbackIntercoImage } from '../hooks/useNewsFeeds.ts';
 
-const CACHE_KEY = 'cfdt_interco_scraped_9_cards_v2';
+const CACHE_KEY = 'cfdt_uffa_salle_presse_v3';
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes de cache
+const DEFAULT_UFFA_URL = 'https://uffa.cfdt.fr/sinformer/salle-de-presse';
 
 interface CacheData {
   timestamp: number;
@@ -10,25 +11,22 @@ interface CacheData {
 }
 
 /**
- * Scrape les 9 cartes d'actualités réelles depuis https://interco.cfdt.fr/actualites/
- * Exécuté au démarrage de l'application ATLAS.
+ * Récupère les derniers communiqués de presse depuis https://uffa.cfdt.fr/sinformer/salle-de-presse
+ * via la route backend same-origin (/api/interco-rss), conforme à la politique CSP.
  */
 export async function scrapeInterco9Cards(baseUrl = ''): Promise<IntercoNewsItem[]> {
-  // 1. Vérification du cache local instantané
   try {
     const cached = localStorage.getItem(CACHE_KEY);
     if (cached) {
       const parsed: CacheData = JSON.parse(cached);
-      if (Date.now() - parsed.timestamp < CACHE_TTL_MS && Array.isArray(parsed.items) && parsed.items.length >= 9) {
-        console.log(`[ATLAS Scraper] ⚡ 9 cartes CFDT Interco chargées depuis le cache (${Math.round((Date.now() - parsed.timestamp)/1000)}s)`);
-        return parsed.items.slice(0, 9);
+      if (Date.now() - parsed.timestamp < CACHE_TTL_MS && Array.isArray(parsed.items) && parsed.items.length > 0) {
+        return parsed.items.slice(0, 10);
       }
     }
   } catch {
-    // Continuer vers le scraping direct
+    // Continuer vers la récupération live
   }
 
-  // 2. Récupération via la route backend same-origin (/api/interco-rss) conforme à la politique CSP (connect-src 'self')
   try {
     const res = await fetch('/api/interco-rss', { signal: AbortSignal.timeout(10000) });
     if (res.ok) {
@@ -47,24 +45,22 @@ export async function scrapeInterco9Cards(baseUrl = ''): Promise<IntercoNewsItem
             enclosure?: { link?: string };
           }) => {
             const title = (it.title || '').replace(/^•\s*/, '').trim();
-            const category = it.category || (it.categories && it.categories[0]) || 'Actu générale';
+            const category = it.category || (it.categories && it.categories[0]) || 'Salle de presse CFDT';
             const rawImg = it.imageUrl || it.thumbnail || it.enclosure?.link;
             const img = rawImg && !rawImg.includes('logo-cfdt')
               ? rawImg
               : getFallbackIntercoImage(title, category, baseUrl);
             return {
               title,
-              link: it.link || 'https://interco.cfdt.fr/actualites/',
-              pubDate: it.pubDate || new Date().toISOString(),
+              link: it.link || DEFAULT_UFFA_URL,
+              pubDate: it.pubDate || '',
               category,
               description: (it.description || '').replace(/<[^>]*>/g, '').trim().substring(0, 180),
               imageUrl: img
             };
           })
-          .sort((a: IntercoNewsItem, b: IntercoNewsItem) =>
-            (new Date(b.pubDate).getTime() || 0) - (new Date(a.pubDate).getTime() || 0)
-          )
-          .slice(0, 9);
+          .filter((item: IntercoNewsItem) => item.title.length > 0)
+          .slice(0, 10);
 
         try {
           localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), items: fromApi }));
@@ -75,9 +71,8 @@ export async function scrapeInterco9Cards(baseUrl = ''): Promise<IntercoNewsItem
       }
     }
   } catch {
-    // Passer au fallback certifié si l'API locale n'est pas joignable
+    // Retourner [] pour laisser useNewsFeeds utiliser le fallback hors-ligne
   }
 
-  // 3. Si hors-ligne ou flux indisponible : retour aux 9 cartes certifiées officielles
   return [];
 }

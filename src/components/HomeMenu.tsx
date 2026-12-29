@@ -1332,13 +1332,13 @@ const HomeMenu: React.FC<HomeMenuProps> = ({
         {/* --- SECTION FLUX & ACTUALITÉS : LES 2 CARROUSELS EN PLEINE LARGEUR --- */}
         <div className="w-full mt-6 sm:mt-8 flex flex-col gap-8 sm:gap-10">
 
-          {/* CARROUSEL 1 DÉTACHÉ : En direct de la CFDT Interco */}
+          {/* CARROUSEL 1 DÉTACHÉ : En direct de la CFDT Fonctions publiques (UFFA) */}
           <div className="w-full bg-white/95 dark:bg-slate-900/95 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none relative z-10 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <h4 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                   <Rss className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-                  En direct de la <span className="text-blue-600 dark:text-blue-400">CFDT Interco</span>
+                  En direct de la <span className="text-blue-600 dark:text-blue-400">CFDT Fonctions publiques</span>
                 </h4>
                 <button
                   type="button"
@@ -1400,7 +1400,10 @@ const HomeMenu: React.FC<HomeMenuProps> = ({
                     style={{ scrollbarWidth: 'none' }}
                   >
                     {intercoNews.map((article, i) => {
-                      const date = article.pubDate ? new Date(article.pubDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : ''
+                      const parsedDate = article.pubDate ? new Date(article.pubDate) : null
+                      const date = parsedDate && !Number.isNaN(parsedDate.getTime())
+                        ? parsedDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+                        : ''
                       return (
                         <a
                           key={i}

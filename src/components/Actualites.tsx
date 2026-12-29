@@ -166,7 +166,7 @@ const Actualites: React.FC<ActualitesProps> = ({ news, onClose, baseUrl, onNavig
                   <Rss className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                 </div>
                 <h4 className="text-xl font-bold text-slate-900 dark:text-white tracking-wide">
-                  En direct de la CFDT Interco
+                  En direct de la CFDT Fonctions publiques
                 </h4>
               </div>
 
@@ -190,13 +190,15 @@ const Actualites: React.FC<ActualitesProps> = ({ news, onClose, baseUrl, onNavig
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {news.map((article, i) => {
-                    const date = article.pubDate
-                      ? new Date(article.pubDate).toLocaleDateString("fr-FR", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                      })
-                      : "";
+                    const parsedDate = article.pubDate ? new Date(article.pubDate) : null;
+                    const date =
+                      parsedDate && !Number.isNaN(parsedDate.getTime())
+                        ? parsedDate.toLocaleDateString("fr-FR", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                        })
+                        : "";
 
                     return (
                       <SpotlightCard

@@ -159,46 +159,47 @@ export const getFallbackIntercoImage = (title = '', category = '', baseUrl = '')
   const t = (title + ' ' + category).toLowerCase();
   const cleanBase = baseUrl.endsWith('/') ? baseUrl : (baseUrl ? baseUrl + '/' : '');
 
-  // Thématiques récentes (illustrations SVG vectorielles pérennes de public/interco/)
   if (t.includes('police')) {
     return `${cleanBase}interco/actu-cfdt-police.svg`;
+  }
+  if (t.includes('élection') || t.includes('election') || t.includes('vote') || t.includes('élue') || t.includes('elue') || t.includes('secrétaire')) {
+    return `${cleanBase}interco/actu-csa-dialogue-social.svg`;
+  }
+  if (t.includes('conférence de presse') || t.includes('conference de presse') || t.includes('priorité') || t.includes('priorite')) {
+    return `${cleanBase}interco/actu-csa-dialogue-social.svg`;
+  }
+  if (t.includes('égalité') || t.includes('egalite') || t.includes('femmes')) {
+    return `${cleanBase}interco/actu-droits-femmes.svg`;
+  }
+  if (t.includes('salaire') || t.includes('inflation') || t.includes('rémunération') || t.includes('remuneration') || t.includes('carrière') || t.includes('carriere')) {
+    return `${cleanBase}interco/actu-greve-5nov.svg`;
+  }
+  if (t.includes('absence') || t.includes('grossesse') || t.includes('maladie') || t.includes('santé') || t.includes('sante') || t.includes('prévoyance') || t.includes('prevoyance')) {
+    return `${cleanBase}interco/actu-egalite-sante.svg`;
   }
   if (t.includes('intérieur') || t.includes('interieur') || t.includes('préfecture') || t.includes('prefecture')) {
     return `${cleanBase}interco/actu-prefectures-psc.svg`;
   }
-  if (t.includes('pjj') || t.includes('stemo') || t.includes('protection judiciaire') || t.includes('jeunesse')) {
+  if (t.includes('pjj') || t.includes('jeunesse')) {
     return `${cleanBase}interco/actu-pjj-jeunesse.svg`;
   }
-  if (t.includes('greffier') || t.includes('justice') || t.includes('judiciaire') || t.includes('cour d') || t.includes('cours d') || t.includes('magistrat') || t.includes('tribunal')) {
+  if (t.includes('justice') || t.includes('tribunal') || t.includes('greffier') || t.includes('magistrat')) {
     return `${cleanBase}interco/actu-justice-magistrats.svg`;
   }
-  if (t.includes('psychologue') || t.includes('santé') || t.includes('sante') || t.includes('social')) {
-    return `${cleanBase}interco/actu-sante-social.svg`;
-  }
-  if (t.includes('csa') || t.includes('cap ') || t.includes('cap\u00a0') || t.includes('ccp') || t.includes('commission consultative') || t.includes('comité social') || t.includes('dialogue social')) {
-    return `${cleanBase}interco/actu-csa-dialogue-social.svg`;
-  }
-  if (t.includes('épargne') || t.includes('epargne') || t.includes('formation') || t.includes('cnfpt') || t.includes('cadres')) {
-    return `${cleanBase}interco/actu-cnfpt-formation.svg`;
-  }
-  if (t.includes('grève') || t.includes('greve') || t.includes('préavis') || t.includes('preavis') || t.includes('mobilisation')) {
-    return `${cleanBase}interco/actu-greve-5nov.svg`;
-  }
-  if (t.includes('service public') || t.includes('collectivit') || t.includes('déshumanisation') || t.includes('deshumanisation') || t.includes('démantèlement')) {
+  if (t.includes('service public') || t.includes('services publics') || t.includes('collectivit') || t.includes('sursaut')) {
     return `${cleanBase}interco/actu-soutien-collectivites.svg`;
   }
 
-  // Fallback déterministe sur les illustrations vectorielles thématiques
   const fallbackList = [
     'interco/actu-csa-dialogue-social.svg',
     'interco/actu-soutien-collectivites.svg',
-    'interco/actu-justice-magistrats.svg',
+    'interco/actu-egalite-sante.svg',
+    'interco/actu-droits-femmes.svg',
     'interco/actu-prefectures-psc.svg',
-    'interco/actu-sante-social.svg',
     'interco/actu-cnfpt-formation.svg',
-    'interco/actu-pjj-jeunesse.svg',
-    'interco/actu-tribunal-missions.svg',
-    'interco/actu-egalite-sante.svg'
+    'interco/actu-justice-magistrats.svg',
+    'interco/actu-sante-social.svg',
+    'interco/actu-greve-5nov.svg'
   ];
   const idx = Math.abs((title || '').length) % fallbackList.length;
   return `${cleanBase}${fallbackList[idx]}`;
@@ -208,76 +209,76 @@ export const getFallbackIntercoImage = (title = '', category = '', baseUrl = '')
 
 export const FALLBACK_INTERCO_NEWS: IntercoNewsItem[] = [
   {
-    title: "Le compte épargne-temps",
-    link: "https://interco.cfdt.fr/actualites/",
-    pubDate: "2026-12-19T18:24:28.000Z",
-    category: "Fonction publique",
-    description: "Tout savoir sur l'alimentation, la conservation et l'utilisation du compte épargne-temps dans la fonction publique.",
-    imageUrl: "interco/actu-cnfpt-formation.svg"
+    title: "Élections Fonction Publique : La CFDT progresse en voix et consolide sa place dans la fonction publique",
+    link: "https://uffa.cfdt.fr/sinformer/salle-de-presse/elections-fonction-publique-la-cfdt-progresse-en-voix-et-consolide-sa-place-dans-la-fonction-publique",
+    pubDate: "2026-12-23T12:00:00.000Z",
+    category: "Élections FP",
+    description: "Communiqué de presse CFDT Fonctions publiques (UFFA) — Salle de presse.",
+    imageUrl: "https://uffa.cfdt.fr/upload/c/upload/media-library/2026/12/15/e5ea93de-7d4b-4643-8658-010468656543_347_201_75.webp"
   },
   {
-    title: "La CFDT remercie tous les agents du ministère de l’Intérieur pour leurs votes",
-    link: "https://interco.cfdt.fr/actualites/",
-    pubDate: "2026-12-15T11:09:35.000Z",
-    category: "Ministère de l'Intérieur",
-    description: "Actualité publiée par la fédération CFDT Interco suite aux scrutins professionnels.",
-    imageUrl: "interco/actu-prefectures-psc.svg"
-  },
-  {
-    title: "Commission Consultative Paritaire (CCP)",
-    link: "https://interco.cfdt.fr/actualites/",
-    pubDate: "2026-12-02T15:10:38.000Z",
-    category: "Dialogue social & CSA",
-    description: "Compte-rendu et positions de la CFDT Interco en commission consultative paritaire.",
+    title: "Conférence de presse du 24 novembre : les priorités de la CFDT pour la fonction publique",
+    link: "https://uffa.cfdt.fr/sinformer/salle-de-presse/conference-de-presse-du-24-novembre-les-priorites-de-la-cfdt-pour-la-fonction-publique",
+    pubDate: "2026-11-26T12:00:00.000Z",
+    category: "Services publics",
+    description: "Communiqué de presse CFDT Fonctions publiques (UFFA) — Salle de presse.",
     imageUrl: "interco/actu-csa-dialogue-social.svg"
   },
   {
-    title: "CAP N° 5 : Greffiers des services judiciaires",
-    link: "https://interco.cfdt.fr/actualites/",
-    pubDate: "2026-12-02T11:48:54.000Z",
-    category: "Justice & PJJ",
-    description: "Déclaration et suivi des dossiers des greffiers des services judiciaires par la CFDT Interco.",
-    imageUrl: "interco/actu-justice-magistrats.svg"
+    title: "Égalité professionnelle dans la fonction publique : la balle est dans le camp du gouvernement",
+    link: "https://uffa.cfdt.fr/sinformer/salle-de-presse/egalite-professionnelle-dans-la-fonction-publique-la-balle-est-dans-le-camp-du-gouvernement",
+    pubDate: "2026-09-01T12:00:00.000Z",
+    category: "Égalité pro",
+    description: "Communiqué de presse CFDT Fonctions publiques (UFFA) — Salle de presse.",
+    imageUrl: "https://uffa.cfdt.fr/upload/c/upload/media-library/2025/10/15/baa60045-c492-4856-80fb-f89bc1fbe6d1_347_201_75.webp"
   },
   {
-    title: "CSA Administration centrale",
-    link: "https://interco.cfdt.fr/actualites/",
-    pubDate: "2026-12-02T11:25:38.000Z",
-    category: "Dialogue social & CSA",
-    description: "Déclaration liminaire et interventions de la CFDT Interco au Comité social d'administration centrale.",
-    imageUrl: "interco/actu-csa-dialogue-social.svg"
+    title: "Services publics : les syndicats exigent un sursaut immédiat de l’État",
+    link: "https://uffa.cfdt.fr/sinformer/salle-de-presse/services-publics-les-syndicats-exigent-un-sursaut-immediat-de-l-etat",
+    pubDate: "2026-06-17T12:00:00.000Z",
+    category: "Services publics",
+    description: "Communiqué de presse CFDT Fonctions publiques (UFFA) — Salle de presse.",
+    imageUrl: "https://uffa.cfdt.fr/upload/c/upload/media-library/2025/10/15/baa60045-c492-4856-80fb-f89bc1fbe6d1_347_201_75.webp"
   },
   {
-    title: "Comité social d’administration : Cours d’appel, Cour de cassation",
-    link: "https://interco.cfdt.fr/actualites/",
-    pubDate: "2026-12-02T11:25:34.000Z",
-    category: "Justice & PJJ",
-    description: "Actualité et revendications CFDT Interco au CSA des cours d'appel et de la Cour de cassation.",
-    imageUrl: "interco/actu-tribunal-missions.svg"
+    title: "Les syndicats de la fonction publique alertent sur les salaires",
+    link: "https://uffa.cfdt.fr/sinformer/salle-de-presse/les-syndicats-de-la-fonction-publique-alertent-sur-les-salaires",
+    pubDate: "2026-05-20T12:00:00.000Z",
+    category: "Salaires & Pouvoir d'achat",
+    description: "Communiqué de presse CFDT Fonctions publiques (UFFA) — Salle de presse.",
+    imageUrl: "https://uffa.cfdt.fr/upload/c/upload/media-library/2025/10/15/baa60045-c492-4856-80fb-f89bc1fbe6d1_347_201_75.webp"
   },
   {
-    title: "Message de la CFDT aux psychologues du ministère de la Justice",
-    link: "https://interco.cfdt.fr/actualites/",
-    pubDate: "2026-12-01T16:58:35.000Z",
-    category: "Justice & PJJ",
-    description: "Point d'actualité et accompagnement de la CFDT pour les psychologues de la Justice.",
-    imageUrl: "interco/actu-sante-social.svg"
+    title: "Autorisations spéciales d’absence familiales : une remise en cause des droits acquis inacceptable",
+    link: "https://uffa.cfdt.fr/sinformer/salle-de-presse/autorisations-speciales-d-absence-familiales-une-remise-en-cause-des-droits-acquis-inacceptables",
+    pubDate: "2026-04-30T12:00:00.000Z",
+    category: "Droits & Absences",
+    description: "Communiqué de presse CFDT Fonctions publiques (UFFA) — Salle de presse.",
+    imageUrl: "https://uffa.cfdt.fr/upload/c/upload/media-library/2025/10/15/baa60045-c492-4856-80fb-f89bc1fbe6d1_347_201_75.webp"
   },
   {
-    title: "La PJJ du terrain n’est pas celle des discours",
-    link: "https://interco.cfdt.fr/actualites/",
-    pubDate: "2026-11-27T08:00:00.000Z",
-    category: "Justice & PJJ",
-    description: "Alerte de la CFDT Interco sur les réalités de terrain et les moyens à la Protection judiciaire de la jeunesse.",
-    imageUrl: "interco/actu-pjj-jeunesse.svg"
+    title: "Inflation, salaires, carrières : l’inaction du gouvernement fait déborder la coupe",
+    link: "https://uffa.cfdt.fr/sinformer/salle-de-presse/inflation-salaires-carrieres-l-inaction-du-gouvernement-fait-deborder-la-coupe",
+    pubDate: "2026-04-16T12:00:00.000Z",
+    category: "Salaires & Pouvoir d'achat",
+    description: "Communiqué de presse CFDT Fonctions publiques (UFFA) — Salle de presse.",
+    imageUrl: "https://uffa.cfdt.fr/upload/c/upload/media-library/2025/10/15/baa60045-c492-4856-80fb-f89bc1fbe6d1_347_201_75.webp"
   },
   {
-    title: "Halte à la déshumanisation et au démantèlement du service public",
-    link: "https://interco.cfdt.fr/actualites/",
-    pubDate: "2026-11-10T08:00:00.000Z",
-    category: "Fonction publique",
-    description: "Mobilisation et revendications de la fédération CFDT Interco pour la défense des services publics.",
-    imageUrl: "interco/actu-soutien-collectivites.svg"
+    title: "Laure REVEL élue à l’unanimité secrétaire générale de la CFDT Fonctions publiques",
+    link: "https://uffa.cfdt.fr/sinformer/salle-de-presse/laure-revel-elue-a-l-unanimite-secretaire-generale-de-la-cfdt-fonctions-publiques",
+    pubDate: "2026-01-30T12:00:00.000Z",
+    category: "Élections FP",
+    description: "Communiqué de presse CFDT Fonctions publiques (UFFA) — Salle de presse.",
+    imageUrl: "https://uffa.cfdt.fr/upload/c/upload/media-library/2026/01/30/4de82357-55be-422a-908e-7fdeea1b1334_347_201_75.webp"
+  },
+  {
+    title: "Nous étions 13 et Mylène était notre pilier, notre repère",
+    link: "https://uffa.cfdt.fr/sinformer/salle-de-presse/nous-etions-13-et-mylene-etait-notre-pilier-notre-repere",
+    pubDate: "2025-12-17T12:00:00.000Z",
+    category: "Salle de presse CFDT",
+    description: "Communiqué de presse CFDT Fonctions publiques (UFFA) — Salle de presse.",
+    imageUrl: "https://uffa.cfdt.fr/upload/c/upload/media-library/2025/12/17/8c19e58b-1b75-4959-af28-c3201b72e111_347_201_75.webp"
   }
 ];
 
@@ -473,8 +474,8 @@ export function useNewsFeeds() {
         const scraped = await scrapeInterco9Cards(BASE_URL);
 
         if (isMounted && Array.isArray(scraped) && scraped.length > 0) {
-          console.log(`[ATLAS Startup] ⚡ Mise à jour du carrousel avec les ${scraped.length} cartes fraîches scrapées !`);
-          setIntercoNews(scraped.slice(0, 9));
+          console.log(`[ATLAS Startup] ⚡ Mise à jour du carrousel avec les ${scraped.length} communiqués CFDT UFFA !`);
+          setIntercoNews(scraped.slice(0, 10));
         }
       } catch (err) {
         console.warn('[ATLAS Startup] Utilisation des 9 cartes certifiées:', err);
